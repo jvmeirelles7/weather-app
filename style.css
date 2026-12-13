@@ -12,8 +12,8 @@ body {
 :root {
     --fundo: #011128;
     --fundo-secundario: #052451;
-    --cards: #0a2b55;
-    --borda: #0c264a;
+    --cards: #021b3a;
+    --borda: #ffffff11;
     --superficies: #133059;
     --destaque: #339EF2;
     --fundo-destaque: #61C8F4;
@@ -76,11 +76,11 @@ body {
 
 .datas {
     flex-direction: column;
-    background: radial-gradient(circle, #030b151e 64%, rgba(0, 0, 0, 0.264) 100%);
+    background: radial-gradient(circle, #00000047 64%, rgba(0, 0, 0, 0.383) 190%);
     border-radius: 15px;
     text-align: center;
-    border-bottom: solid 1px rgba(248, 248, 248, 0.086);
-    border-left: solid 1px rgba(248, 248, 248, 0.06);
+    border-bottom: solid 1px var(--borda);
+    border-left: solid 1px var(--borda);
 }
 
 .dias {
