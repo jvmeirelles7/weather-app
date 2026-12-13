@@ -10,16 +10,22 @@ body {
 }
 
 :root {
-    --fundo: #0B1220;
-    --cards: #121E30;
+    --fundo: #011128;
+    --fundo-secundario: #052451;
+    --cards: #0a2b55;
+    --borda: #0c264a;
     --superficies: #133059;
-    --destaque: #60A5FA;
-    --texto: #E8F0FA;
+    --destaque: #339EF2;
+    --fundo-destaque: #61C8F4;
+    --texto: #E0EFFA;
+    --texto-secundario: #90B1E0;
+    --Azul-acinzentado: #5071A1;
+    --sol: #F3D055;
 }
 
 .tempo-atual {
     padding: 15px;
-    margin-top: 100px;
+    margin-top: 50px;
     margin-bottom: 100px;
 }
 
@@ -43,33 +49,62 @@ body {
 }
 
 .previsao {
-    background-color: var(--superficies);
-    border-radius: 30px;
-    padding: 20px;
-    margin: 5px;
+    background-color: var(--cards);
+    border-radius: 15px;
+    padding: 0 13px 13px 13px;
+    margin: 10px;
+    border: solid 1px #ffffff17;
 }
 
 .previsao-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    font-size: 10px;
+}
+
+.prev-button {
+    font-size: 11px;
 }
 
 .previsao-dias {
     display: grid;
-    grid-template-columns: 2fr 2fr 2fr 2fr 2fr;
-    padding: 10px;
-    gap: 10px;
+    grid-template-columns: minmax(0, 1.0fr) minmax(0, 1.0fr) minmax(0, 1.0fr) minmax(0, 1.0fr) minmax(0, 1.0fr);
+    gap: 5px;
+    justify-content: center;
 }
 
 .datas {
     flex-direction: column;
+    background: radial-gradient(circle, #030b151e 64%, rgba(0, 0, 0, 0.264) 100%);
+    border-radius: 15px;
+    text-align: center;
+    border-bottom: solid 1px rgba(248, 248, 248, 0.086);
+    border-left: solid 1px rgba(248, 248, 248, 0.06);
 }
 
 .dias {
     flex-grow: 1;
-    margin: 0;
+    font-size: 10px;
+
 }
+
+.icone {
+    font-size: 20px;
+    margin-top: 15px;
+}
+
+.premax {
+    margin: 7px;
+}
+
+.premin {
+    margin: 0px;
+    font-size: 14px;
+    padding-bottom: 10px;
+    color: var(--texto-secundario);
+}
+
 
 .oculta {
     display: none;
