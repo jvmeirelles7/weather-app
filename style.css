@@ -3,10 +3,14 @@ body {
     min-height: 100vh;
     font-family: sans-serif;
     color: var(--texto);
-    background-color: var(--fundo);
-    background-size: cover;
-    background-repeat: no-repeat;
     opacity: 1;
+
+
+    background-image: url("imagem/ceu-limpo.png");
+    background-size: 100% 55%;
+    background-position: center top;
+    background-repeat: no-repeat;
+    background-color: var(--fundo);
 }
 
 :root {
@@ -23,6 +27,7 @@ body {
     --sol: #F3D055;
 }
 
+
 .tempo-atual {
     padding: 15px;
     margin-top: 50px;
@@ -36,16 +41,25 @@ body {
 }
 
 .graus {
-    font-size: 9rem;
+    font-size: 6rem;
+    color: var(--texto-secundario);
+    font-weight: 700;
     margin: 0;
 }
 
 .info-clima {
-    display: flex;
-    gap: 10px;
     font-size: 12px;
     background-color: transparent;
     padding-left: 5px;
+}
+
+#max-min {
+    color: var(--texto-secundario);
+    font-size: 13px;
+}
+
+#condicao {
+    font-size: 20px;
 }
 
 .previsao {
@@ -95,7 +109,7 @@ body {
 }
 
 .premax {
-    margin: 7px;
+    margin: 4px;
 }
 
 .premin {

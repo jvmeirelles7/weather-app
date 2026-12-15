@@ -56,7 +56,7 @@ function mostratempo(dadostempo) {
     // maxima e minima do dia atual
     const maximaHoje = dadostempo.daily.temperature_2m_max[0];
     const minimaHoje = dadostempo.daily.temperature_2m_min[0];
-    elementoMaxMin.textContent = Math.round(maximaHoje) + '°' + ' / ' + Math.round(minimaHoje) + '°';
+    elementoMaxMin.textContent = 'Max. ' +  Math.round(maximaHoje ) + '°' + ' / ' + ' Min. ' + Math.round(minimaHoje ) + '°';
 
     // Codicao do tempo
     const condicao = dadostempo.current.weather_code;
