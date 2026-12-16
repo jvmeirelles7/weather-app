@@ -6,7 +6,7 @@ body {
     opacity: 1;
 
 
-    background-image: url("imagem/ceu-limpo.png");
+    background-image: url("imagem/noite/noite-nublada.png");
     background-size: 100% 55%;
     background-position: center top;
     background-repeat: no-repeat;
@@ -27,10 +27,16 @@ body {
     --sol: #F3D055;
 }
 
+/* HOME */
+.tempo-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
 
 .tempo-atual {
     padding: 15px;
-    margin-top: 50px;
+    margin-top: 20px;
     margin-bottom: 100px;
 }
 
@@ -50,7 +56,6 @@ body {
 .info-clima {
     font-size: 12px;
     background-color: transparent;
-    padding-left: 5px;
 }
 
 #max-min {
@@ -62,6 +67,7 @@ body {
     font-size: 20px;
 }
 
+/* CARD PROXIMO DIAS */
 .previsao {
     background-color: var(--cards);
     border-radius: 15px;
@@ -75,6 +81,7 @@ body {
     align-items: center;
     justify-content: space-between;
     font-size: 10px;
+    font-weight: 500;
 }
 
 .prev-button {
@@ -119,11 +126,46 @@ body {
     color: var(--texto-secundario);
 }
 
-
-.oculta {
-    display: none;
+/* CARD CONDICAO */
+.secao-titulo {
+    font-size: 15px;
+    font-weight: 600;
+    padding: 15px;
 }
 
+.card-container {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    padding: 15px;
+    gap: 10px;
+}
+
+.card-item {
+    background-color: var(--cards);
+    border-radius: 15px;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.card-icone {
+    width: 40px;
+    height: 40px;
+    background-color: var(--superficies);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    flex-shrink: 0;
+}
+
+.card-titulo {
+    color: rgba(240, 248, 255, 0.555);
+}
+
+/* BOTAO PRA PAGINA OCULTA */
 .prev-button {
     background-color: transparent;
     color: var(--destaque);
@@ -131,19 +173,7 @@ body {
     cursor: pointer;
 }
 
-.card-container {
-    display: grid;
-    grid-template-columns: 2fr 2fr;
-    padding: 30px;
-    gap: 10px;
-}
-
-.card-item {
-    background-color: var(--cards);
-    border-radius: 25px;
-    padding: 20px;
-}
-
-.card-titulo {
-    color: rgba(240, 248, 255, 0.555);
+/* PAGINA OCULTA */
+.oculta {
+    display: none;
 }

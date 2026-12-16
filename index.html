@@ -11,7 +11,10 @@
 <body>
     <div class="tela-principal" id="tela-principal">
         <div class="tempo-atual">
-            <h1 class="local" id="cidade">Rio de janeiro</h1>
+            <div class="tempo-header">
+                <span>📍</span>
+                <h1 class="local" id="cidade">Rio de janeiro</h1>
+            </div>
             <p class="graus" id="temperatura">30°</p>
             <div class="info-clima">
                 <p id="condicao">Ensolarado</p>
@@ -71,22 +74,35 @@
 
         </div>
 
+        <h2 class="secao-titulo">Condições atuais</h2>
         <div class="card-container">
             <div class="card-item">
-                <p class="card-titulo">Umidade</p>
-                <p class="card-valor" id="umidade">88%</p>
+                <span class="card-icone">💧</span>
+                <div class="card-textos">
+                    <p class="card-titulo">Umidade</p>
+                    <p class="card-valor" id="umidade">88%</p>
+                </div>
             </div>
             <div class="card-item">
-                <p class="card-titulo">Sensação</p>
-                <p class="card-valor" id="sensacao">31°</p>
+                <span class="card-icone">🌡️</span>
+                <div class="card-textos">
+                    <p class="card-titulo">Sensação</p>
+                    <p class="card-valor" id="sensacao">31°</p>
+                </div>
             </div>
             <div class="card-item">
-                <p class="card-titulo">Nascer do Sol</p>
-                <p class="card-valor" id="sol">5:00</p>
+                <span class="card-icone">🔆</span>
+                <div class="card-textos">
+                    <p class="card-titulo">Nascer do Sol</p>
+                    <p class="card-valor" id="sol">5:00</p>
+                </div>
             </div>
             <div class="card-item">
-                <p class="card-titulo">UV</p>
-                <p class="card-valor" id="uv">Fraco</p>
+                <span class="card-icone">☀️</span>
+                <div class="card-textos">
+                    <p class="card-titulo">UV</p>
+                    <p class="card-valor" id="uv">Fraco</p>
+                </div>
             </div>
         </div>
     </div>
@@ -131,8 +147,9 @@
                 <p class="detalhe-min">0°</p>
             </div>
         </div>
+    </div>
 
-        <script src="script.js"></script>
+    <script src="script.js"></script>
 </body>
 
 </html>
