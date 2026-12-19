@@ -6,7 +6,7 @@ body {
     opacity: 1;
 
 
-    background-image: url("imagem/noite/noite-nublada.png");
+    background-image: url("imagem/noite/noite-chuva.png");
     background-size: 100% 55%;
     background-position: center top;
     background-repeat: no-repeat;
@@ -125,6 +125,42 @@ body {
     padding-bottom: 10px;
     color: var(--texto-secundario);
 }
+/*    24 */
+
+.horas-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.hora-temp {
+    margin: 0;
+    font-size: 15px;
+}
+
+.horas-titulo {
+    font-size: 10px;
+    font-weight: 700;
+    margin: 0;
+    padding-bottom: 25px;
+}
+
+.horas {
+    background-color: var(--cards);
+    border-radius: 10px;
+    border: solid 1px var(--cards);
+    margin: 10px;
+    padding: 15px;
+}
+
+.horas-lista {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr)minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+    gap: 5px;
+}
+
+
 
 /* CARD CONDICAO */
 .secao-titulo {
@@ -162,8 +198,17 @@ body {
 }
 
 .card-titulo {
-    color: rgba(240, 248, 255, 0.555);
+    color: var(--texto-secundario);
+    font-size: 12px;
+    margin: 0;
 }
+
+.card-valor {
+    font-size: 17px;
+    margin: 0;
+    padding-top: 4px;
+}
+
 
 /* BOTAO PRA PAGINA OCULTA */
 .prev-button {
