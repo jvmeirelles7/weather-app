@@ -125,6 +125,7 @@ body {
     padding-bottom: 10px;
     color: var(--texto-secundario);
 }
+
 /*    24 */
 
 .horas-item {
@@ -163,11 +164,6 @@ body {
 
 
 /* CARD CONDICAO */
-.secao-titulo {
-    font-size: 15px;
-    font-weight: 600;
-    padding: 15px;
-}
 
 .card-container {
     display: grid;
@@ -178,21 +174,25 @@ body {
 
 .card-item {
     background-color: var(--cards);
+    flex-direction: column-reverse;
+    justify-content: space-between;
+    align-items: flex-start;
+    display: flex;
     border-radius: 15px;
     padding: 15px;
-    display: flex;
-    align-items: center;
+    min-height: 90px;
     gap: 10px;
 }
 
 .card-icone {
-    width: 40px;
-    height: 40px;
-    background-color: var(--superficies);
-    border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
+    align-self: flex-end;
+    background-color: var(--superficies);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
     font-size: 15px;
     flex-shrink: 0;
 }

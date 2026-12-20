@@ -115,82 +115,96 @@
             </div>
         </div>
 
-        <h2 class="secao-titulo">Condições atuais</h2>
+        <!-- condicoes dias -->
+
         <div class="card-container">
+            <div class="card-item">
+                <span class="card-icone">☀️</span>
+                <div class="card-textos">
+                    <p class="card-titulo">UV</p>
+                    <p class="card-valor" id="uv">--</p>
+                </div>
+            </div>
             <div class="card-item">
                 <span class="card-icone">💧</span>
                 <div class="card-textos">
                     <p class="card-titulo">Umidade</p>
-                    <p class="card-valor" id="umidade">88%</p>
+                    <p class="card-valor" id="umidade">--</p>
                 </div>
             </div>
             <div class="card-item">
                 <span class="card-icone">🌡️</span>
                 <div class="card-textos">
                     <p class="card-titulo">Sensação</p>
-                    <p class="card-valor" id="sensacao">31°</p>
+                    <p class="card-valor" id="sensacao">--</p>
+                </div>
+            </div>
+            <div class="card-item">
+                <span class="card-icone">💨</span>
+                <div class="card-textos">
+                    <p class="card-titulo" id="vento-direcao">vento</p>
+                    <p class="card-valor" id="vento">--</p>
                 </div>
             </div>
             <div class="card-item">
                 <span class="card-icone">🔆</span>
                 <div class="card-textos">
                     <p class="card-titulo">Nascer do Sol</p>
-                    <p class="card-valor" id="sol">5:00</p>
+                    <p class="card-valor" id="sol">--</p>
                 </div>
             </div>
             <div class="card-item">
-                <span class="card-icone">☀️</span>
+                <span class="card-icone">⏲️</span>
                 <div class="card-textos">
-                    <p class="card-titulo">UV</p>
-                    <p class="card-valor" id="uv">Fraco</p>
+                    <p class="card-titulo">Pressão</p>
+                    <p class="card-valor" id="pressao">--</p>
                 </div>
             </div>
         </div>
-    </div>
 
-    <!-- tela ocultar -->
+        <!-- tela ocultar -->
 
-    <div class="tela-previsao  oculta" id="tela-previ">
-        <h1>Previsão do tempo para 5 dias</h1>
-        <button class="voltar-button" id="voltar-button">Voltar</button>
+        <div class="tela-previsao  oculta" id="tela-previ">
+            <h1>Previsão do tempo para 5 dias</h1>
+            <button class="voltar-button" id="voltar-button">Voltar</button>
 
-        <div class="previsao-ocultar">
-            <h2>Previsão para 5 dias</h2>
-            <div class="detalhe-dia">
-                <h3 class="detalhe-nome">Hoje</h3>
-                <span class="detalhe-icone">🌧️</span>
-                <p class="detalhe-max">7°</p>
-                <p class="detalhe-min">0°</p>
-            </div>
-            <div class="detalhe-dia">
-                <h3 class="detalhe-nome">Amanhã</h3>
-                <span class="detalhe-icone">🌩️</span>
-                <p class="detalhe-max">7°</p>
-                <p class="detalhe-min">0°</p>
-            </div>
-            <div class="detalhe-dia">
-                <h3 class="detalhe-nome">Sab</h3>
-                <span class="detalhe-icone">☁️</span>
-                <p class="detalhe-max">7°</p>
-                <p class="detalhe-min">0°</p>
-            </div>
-            <div class="detalhe-dia">
-                <h3 class="detalhe-nome">Dom</h3>
-                <span class="detalhe-icone">☁️</span>
-                <p class="detalhe-max">7°</p>
-                <p class="detalhe-min">0°</p>
+            <div class="previsao-ocultar">
+                <h2>Previsão para 5 dias</h2>
+                <div class="detalhe-dia">
+                    <h3 class="detalhe-nome">Hoje</h3>
+                    <span class="detalhe-icone">🌧️</span>
+                    <p class="detalhe-max">7°</p>
+                    <p class="detalhe-min">0°</p>
+                </div>
+                <div class="detalhe-dia">
+                    <h3 class="detalhe-nome">Amanhã</h3>
+                    <span class="detalhe-icone">🌩️</span>
+                    <p class="detalhe-max">7°</p>
+                    <p class="detalhe-min">0°</p>
+                </div>
+                <div class="detalhe-dia">
+                    <h3 class="detalhe-nome">Sab</h3>
+                    <span class="detalhe-icone">☁️</span>
+                    <p class="detalhe-max">7°</p>
+                    <p class="detalhe-min">0°</p>
+                </div>
+                <div class="detalhe-dia">
+                    <h3 class="detalhe-nome">Dom</h3>
+                    <span class="detalhe-icone">☁️</span>
+                    <p class="detalhe-max">7°</p>
+                    <p class="detalhe-min">0°</p>
 
-            </div>
-            <div class="detalhe-dia">
-                <h3 class="detalhe-nome">seg</h3>
-                <span class="detalhe-icone">☁️</span>
-                <p class="detalhe-max">7°</p>
-                <p class="detalhe-min">0°</p>
+                </div>
+                <div class="detalhe-dia">
+                    <h3 class="detalhe-nome">seg</h3>
+                    <span class="detalhe-icone">☁️</span>
+                    <p class="detalhe-max">7°</p>
+                    <p class="detalhe-min">0°</p>
+                </div>
             </div>
         </div>
-    </div>
 
-    <script src="script.js"></script>
+        <script src="script.js"></script>
 </body>
 
 </html>
