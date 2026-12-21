@@ -7,6 +7,8 @@ const elementoPrevButton = document.getElementById('prev-button');
 const elementoVoltarButton = document.getElementById('voltar-button');
 const elementoTelaPrevisao = document.getElementById('tela-previ');
 const elementoTelaPrincipal = document.getElementById('tela-principal');
+const elementoUmidade = document.getElementById('umidade')
+const elementoUv = document.getElementById('uv')
 
 
 // Função para obter a localização do usuário e buscar os dados de previsão do tempo
@@ -56,7 +58,7 @@ function mostratempo(dadostempo) {
     // maxima e minima do dia atual
     const maximaHoje = dadostempo.daily.temperature_2m_max[0];
     const minimaHoje = dadostempo.daily.temperature_2m_min[0];
-    elementoMaxMin.textContent = 'Max. ' +  Math.round(maximaHoje ) + '°' + ' / ' + ' Min. ' + Math.round(minimaHoje ) + '°';
+    elementoMaxMin.textContent = 'Max. ' + Math.round(maximaHoje) + '°' + ' / ' + ' Min. ' + Math.round(minimaHoje) + '°';
 
     // Codicao do tempo
     const condicao = dadostempo.current.weather_code;
@@ -159,9 +161,29 @@ function mostratempo(dadostempo) {
     detalheNome[3].textContent = new Date(dadostempo.daily.time[3]).toLocaleDateString('pt-BR', { weekday: 'short', timeZone: "UTC" });
     detalheNome[4].textContent = new Date(dadostempo.daily.time[4]).toLocaleDateString('pt-BR', { weekday: 'short', timeZone: "UTC" });
 
-    console.log(previsao[2].textContent);
-    console.log(previsao[3].textContent);
-    console.log(previsao[4].textContent);
-};
 
-navigator.geolocation.getCurrentPosition(localizacao);
+    // CARD FINAL
+    const umidadeAtual = dadostempo.current.relative_humidity_2m;
+    elementoUmidade.textContent = umidadeAtual + '%'
+
+    const uvHoje = Math.round(dadostempo.daily.uv_index_max[0]);
+
+
+    if (0 == uvHoje || 1 == uvHoje || 2 == uvHoje) {
+        elementoUv.textContent = 'Fraco'
+    }
+    else if (3 == uvHoje || 4 == uvHoje || 5 == uvHoje) {
+        elementoUv.textContent = 'Moderado'
+    }
+    else if (6 == uvHoje || 7 == uvHoje) {
+        elementoUv.textContent = 'Forte'
+    }
+    else  {
+        elementoUv.textContent = 'Muito forte'
+    }
+
+
+        console.log(uvHoje)
+    };
+
+    navigator.geolocation.getCurrentPosition(localizacao);

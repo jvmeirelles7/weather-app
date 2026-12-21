@@ -128,16 +128,12 @@ body {
 
 /*    24 */
 
-.horas-item {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 5px;
-}
-
-.hora-temp {
-    margin: 0;
-    font-size: 15px;
+.horas {
+    background-color: var(--cards);
+    border-radius: 10px;
+    border: solid 1px var(--borda); /* tira depois*/
+    margin: 10px;
+    padding: 15px;
 }
 
 .horas-titulo {
@@ -147,20 +143,31 @@ body {
     padding-bottom: 25px;
 }
 
-.horas {
-    background-color: var(--cards);
-    border-radius: 10px;
-    border: solid 1px var(--cards);
-    margin: 10px;
-    padding: 15px;
+.horas-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.hora-temp {
+    margin: 0;
+    font-size: 13px;
+}
+
+.hora-icone{
+    font-size: 12px;
+}
+.hora-nome {
+    font-size: 9px;
+    margin: 0;
 }
 
 .horas-lista {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr)minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
     gap: 5px;
 }
-
 
 
 /* CARD CONDICAO */
