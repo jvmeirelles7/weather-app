@@ -7,7 +7,7 @@ body {
 
 
     background-image: url("imagem/dia/ceu-limpo.png");
-    background-size: 100% 55%;
+    background-size: 100% 140%;
     background-position: center top;
     background-repeat: no-repeat;
     background-color: var(--fundo);
@@ -16,7 +16,7 @@ body {
 :root {
     --fundo: #011128;
     --fundo-secundario: #052451;
-    --cards: #021b3a;
+    --cards: #ffffff06;
     --borda: #ffffff11;
     --superficies: #133059;
     --destaque: #339EF2;
@@ -129,46 +129,36 @@ body {
 /*    24 */
 
 .horas {
-    background-color: var(--cards);
-    border-radius: 10px;
-    border: solid 1px var(--borda); /* tira depois*/
-    margin: 10px;
-    padding: 15px;
+ background-color: var(--cards);
+ border: solid 1px var(--borda);
+ border-radius: 10px;
+ margin: 10px;
+ padding: 15px 0;
 }
-
-.horas-titulo {
-    font-size: 10px;
-    font-weight: 700;
-    margin: 0;
-    padding-bottom: 25px;
-}
-
+.horas-titulo { font-size: 10px; margin: 0 15px 12px; }
+.horas-lista { display: flex; overflow-x: auto; scrollbar-width: none; }
+.horas-lista::-webkit-scrollbar { display: none; }
 .horas-item {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
+ flex: 0 0 20%;
+ display: flex;
+ flex-direction: column;
+ align-items: center;
+ gap: 10px;
+ border-right: 1px solid rgba(255, 255, 255, 0.1);
 }
-
-.hora-temp {
-    margin: 0;
-    font-size: 13px;
+.hora-nome, .hora-temp, .hora-vento { margin: 0; }
+.hora-nome { font-size: 11px; }
+.hora-temp { font-size: 16px; }
+.hora-icone { font-size: 22px; }
+.hora-vento { font-size: 9px; opacity: 0.6; }
+.hora-linha { width: 100%; height: 40px; flex-shrink: 0; overflow: visible; }
+.hora-linha path {
+ fill: none;
+ stroke: hashtag#ff7a45;
+ stroke-width: 2px;
+ vector-effect: non-scaling-stroke;
 }
-
-.hora-icone{
-    font-size: 12px;
-}
-.hora-nome {
-    font-size: 9px;
-    margin: 0;
-}
-
-.horas-lista {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
-    gap: 5px;
-}
-
+.hora-linha .ponto { stroke: white; stroke-width: 7px; stroke-linecap: round; }
 
 /* CARD CONDICAO */
 

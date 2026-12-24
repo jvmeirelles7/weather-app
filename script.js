@@ -23,7 +23,7 @@ function localizacao(loc) {
     const longitude = loc.coords.longitude;
     const temp = 'https://api.open-meteo.com/v1/forecast?latitude='
         + latitude + '&longitude=' + longitude
-        + '&daily=temperature_2m_max,temperature_2m_min,uv_index_max,uv_index_clear_sky_max,apparent_temperature_min,apparent_temperature_max,sunset,sunrise,daylight_duration,sunshine_duration&current=weather_code,is_day,temperature_2m,relative_humidity_2m,apparent_temperature,wind_speed_10m,wind_direction_10m,pressure_msl&timezone=auto';
+        + '&daily=temperature_2m_max,temperature_2m_min,uv_index_max,uv_index_clear_sky_max,apparent_temperature_min,apparent_temperature_max,sunset,sunrise,daylight_duration,sunshine_duration&current=weather_code,is_day,temperature_2m,relative_humidity_2m,apparent_temperature,wind_speed_10m,wind_direction_10m,pressure_msl&hourly=temperature_2m,weather_code,wind_speed_10m&timezone=auto';
     fetch(temp).then(chegou).then(mostratempo);
 
     const local = 'https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=' + latitude + '&longitude=' + longitude + '&localityLanguage=pt';
@@ -168,6 +168,54 @@ function mostratempo(dadostempo) {
     detalheNome[4].textContent = new Date(dadostempo.daily.time[4]).toLocaleDateString('pt-BR', { weekday: 'short', timeZone: "UTC" });
 
 
+
+
+
+    const horaTexto = dadostempo.current.time;
+    const horaAtual = Number(horaTexto.slice(11, 13));
+
+    const lista = document.querySelector(".horas-lista");
+    lista.innerHTML = "";
+
+    const temps = dadostempo.hourly.temperature_2m.slice(horaAtual, horaAtual + 24);
+    const max = Math.max(...temps);
+    const min = Math.min(...temps);
+    const altura = t => 35 - (t - min) / (max - min || 1) * 30;
+
+    for (let i = horaAtual; i < horaAtual + 24; i++) {
+        const n = i - horaAtual;
+        const hora = dadostempo.hourly.time[i].slice(11);
+        const temp = Math.round(temps[n]);
+        const codigo = dadostempo.hourly.weather_code[i];
+        const vento = Math.round(dadostempo.hourly.wind_speed_10m[i]);
+
+        let icone = "☁️";
+        if (codigo === 0) icone = "☀️";
+        else if (codigo <= 2) icone = "⛅";
+        else if (codigo >= 95) icone = "⛈️";
+        else if (codigo >= 51) icone = "🌧️";
+
+        const y = altura(temps[n]);
+        const antes = n > 0 ? (altura(temps[n - 1]) + y) / 2 : y;
+        const depois = n < 23 ? (altura(temps[n + 1]) + y) / 2 : y;
+        const ponto = n === 0 ? `<path class="ponto" d="M50 ${y} h0.01"/>` : "";
+
+        lista.innerHTML += `
+ <div class="horas-item">
+ <p class="hora-nome">${n === 0 ? "Agora" : hora}</p>
+ <svg class="hora-linha" viewBox="0 0 100 40" preserveAspectRatio="none">
+<path d="M0 ${antes} L50 ${y} L100 ${depois}" style="fill:none; stroke:hashtag#ff7a45; stroke-width:2px" vector-effect="non-scaling-stroke"/>
+ ${ponto}
+ </svg>
+ <p class="hora-temp">${temp}°</p>
+ <span class="hora-icone">${icone}</span>
+ <p class="hora-vento">${vento} km/h</p>
+ </div>`;
+    }
+
+
+    console.log(horaAtual)
+
     // CARD FINAL
     const uvHoje = Math.round(dadostempo.daily.uv_index_max[0]);
 
@@ -194,7 +242,7 @@ function mostratempo(dadostempo) {
 
     const direcaoGraus = dadostempo.current.wind_direction_10m;
     elementoVentoDirecao.textContent = direcaoGraus
-        if (direcaoGraus <= 22.5) {
+    if (direcaoGraus <= 22.5) {
         elementoVentoDirecao.textContent = 'Norte'
     }
     else if (direcaoGraus <= 67.5) {
@@ -229,7 +277,7 @@ function mostratempo(dadostempo) {
     const nascerHoje = dadostempo.daily.sunrise[0];
     elementoSol.textContent = (nascerHoje.slice(11))
 
-    console.log(direcaoGraus)
+
 };
 
 navigator.geolocation.getCurrentPosition(localizacao);
