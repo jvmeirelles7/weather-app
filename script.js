@@ -7,8 +7,14 @@ const elementoPrevButton = document.getElementById('prev-button');
 const elementoVoltarButton = document.getElementById('voltar-button');
 const elementoTelaPrevisao = document.getElementById('tela-previ');
 const elementoTelaPrincipal = document.getElementById('tela-principal');
-const elementoUmidade = document.getElementById('umidade')
-const elementoUv = document.getElementById('uv')
+const elementoUv = document.getElementById('uv');
+const elementoUmidade = document.getElementById('umidade');
+const elementoSensacao = document.getElementById('sensacao');
+const elementoVento = document.getElementById('vento');
+const elementoVentoDirecao = document.getElementById('vento-direcao')
+const elementoSol = document.getElementById('sol');
+const elementoPressao = document.getElementById('pressao');
+
 
 
 // Função para obter a localização do usuário e buscar os dados de previsão do tempo
@@ -17,7 +23,7 @@ function localizacao(loc) {
     const longitude = loc.coords.longitude;
     const temp = 'https://api.open-meteo.com/v1/forecast?latitude='
         + latitude + '&longitude=' + longitude
-        + '&daily=temperature_2m_max,temperature_2m_min,uv_index_max,uv_index_clear_sky_max,apparent_temperature_min,apparent_temperature_max,sunset,sunrise,daylight_duration,sunshine_duration&current=weather_code,is_day,temperature_2m,relative_humidity_2m&timezone=auto';
+        + '&daily=temperature_2m_max,temperature_2m_min,uv_index_max,uv_index_clear_sky_max,apparent_temperature_min,apparent_temperature_max,sunset,sunrise,daylight_duration,sunshine_duration&current=weather_code,is_day,temperature_2m,relative_humidity_2m,apparent_temperature,wind_speed_10m,wind_direction_10m,pressure_msl&timezone=auto';
     fetch(temp).then(chegou).then(mostratempo);
 
     const local = 'https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=' + latitude + '&longitude=' + longitude + '&localityLanguage=pt';
@@ -163,9 +169,6 @@ function mostratempo(dadostempo) {
 
 
     // CARD FINAL
-    const umidadeAtual = dadostempo.current.relative_humidity_2m;
-    elementoUmidade.textContent = umidadeAtual + '%'
-
     const uvHoje = Math.round(dadostempo.daily.uv_index_max[0]);
 
 
@@ -175,15 +178,58 @@ function mostratempo(dadostempo) {
     else if (3 == uvHoje || 4 == uvHoje || 5 == uvHoje) {
         elementoUv.textContent = 'Moderado'
     }
-    else if (6 == uvHoje || 7 == uvHoje) {
+    else {
         elementoUv.textContent = 'Forte'
     }
-    else  {
-        elementoUv.textContent = 'Muito forte'
+
+
+    const umidadeAtual = dadostempo.current.relative_humidity_2m;
+    elementoUmidade.textContent = umidadeAtual + '%'
+
+    const sensacaoAtual = dadostempo.current.apparent_temperature;
+    elementoSensacao.textContent = Math.round(sensacaoAtual) + '°'
+
+    const ventoAtual = dadostempo.current.wind_speed_10m;
+    elementoVento.textContent = Math.round(ventoAtual) + ' km/h'
+
+    const direcaoGraus = dadostempo.current.wind_direction_10m;
+    elementoVentoDirecao.textContent = direcaoGraus
+        if (direcaoGraus <= 22.5) {
+        elementoVentoDirecao.textContent = 'Norte'
+    }
+    else if (direcaoGraus <= 67.5) {
+        elementoVentoDirecao.textContent = 'Nordeste'
+    }
+    else if (direcaoGraus <= 112.5) {
+        elementoVentoDirecao.textContent = 'Leste'
+    }
+    else if (direcaoGraus <= 157.5) {
+        elementoVentoDirecao.textContent = 'Sudeste'
+    }
+    else if (direcaoGraus <= 202.5) {
+        elementoVentoDirecao.textContent = 'Sul'
+    }
+    else if (direcaoGraus <= 247.5) {
+        elementoVentoDirecao.textContent = 'Sudoeste'
+    }
+    else if (direcaoGraus <= 292.5) {
+        elementoVentoDirecao.textContent = 'Oeste'
+    }
+    else if (direcaoGraus <= 337.5) {
+        elementoVentoDirecao.textContent = 'Noroeste'
+    }
+    else {
+        elementoVentoDirecao.textContent = 'Norte'
     }
 
 
-        console.log(uvHoje)
-    };
+    const pressaoAtual = dadostempo.current.pressure_msl;
+    elementoPressao.textContent = Math.round(pressaoAtual) + ' hPa'
 
-    navigator.geolocation.getCurrentPosition(localizacao);
+    const nascerHoje = dadostempo.daily.sunrise[0];
+    elementoSol.textContent = (nascerHoje.slice(11))
+
+    console.log(direcaoGraus)
+};
+
+navigator.geolocation.getCurrentPosition(localizacao);
