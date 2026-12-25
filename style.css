@@ -7,8 +7,8 @@ body {
 
 
     background-image: url("imagem/dia/ceu-limpo.png");
-    background-size: 100% 140%;
-    background-position: center top;
+    background-size: 100% 60%;
+
     background-repeat: no-repeat;
     background-color: var(--fundo);
 }
@@ -129,36 +129,79 @@ body {
 /*    24 */
 
 .horas {
- background-color: var(--cards);
- border: solid 1px var(--borda);
- border-radius: 10px;
- margin: 10px;
- padding: 15px 0;
+    background-color: var(--cards);
+    border: solid 1px var(--borda);
+    border-radius: 10px;
+    margin: 10px;
+    padding: 15px 0;
 }
-.horas-titulo { font-size: 10px; margin: 0 15px 12px; }
-.horas-lista { display: flex; overflow-x: auto; scrollbar-width: none; }
-.horas-lista::-webkit-scrollbar { display: none; }
+
+.horas-titulo {
+    font-size: 10px;
+    margin: 0 15px 12px;
+}
+
+.horas-lista {
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.horas-lista::-webkit-scrollbar {
+    display: none;
+}
+
 .horas-item {
- flex: 0 0 20%;
- display: flex;
- flex-direction: column;
- align-items: center;
- gap: 10px;
- border-right: 1px solid rgba(255, 255, 255, 0.1);
+    flex: 0 0 20%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
 }
-.hora-nome, .hora-temp, .hora-vento { margin: 0; }
-.hora-nome { font-size: 11px; }
-.hora-temp { font-size: 16px; }
-.hora-icone { font-size: 22px; }
-.hora-vento { font-size: 9px; opacity: 0.6; }
-.hora-linha { width: 100%; height: 40px; flex-shrink: 0; overflow: visible; }
+
+.hora-nome,
+.hora-temp,
+.hora-vento {
+    margin: 0;
+}
+
+.hora-nome {
+    font-size: 11px;
+}
+
+.hora-temp {
+    font-size: 16px;
+}
+
+.hora-icone {
+    font-size: 22px;
+}
+
+.hora-vento {
+    font-size: 9px;
+    opacity: 0.6;
+}
+
+.hora-linha {
+    width: 100%;
+    height: 40px;
+    flex-shrink: 0;
+    overflow: visible;
+}
+
 .hora-linha path {
- fill: none;
- stroke: hashtag#ff7a45;
- stroke-width: 2px;
- vector-effect: non-scaling-stroke;
+    fill: none;
+    stroke: #a5802c;
+    stroke-width: 2px;
+    vector-effect: non-scaling-stroke;
 }
-.hora-linha .ponto { stroke: white; stroke-width: 7px; stroke-linecap: round; }
+
+.hora-linha .ponto {
+    stroke: white;
+    stroke-width: 7px;
+    stroke-linecap: round;
+}
 
 /* CARD CONDICAO */
 
