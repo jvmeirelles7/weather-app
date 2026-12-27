@@ -14,6 +14,7 @@ const elementoVento = document.getElementById('vento');
 const elementoVentoDirecao = document.getElementById('vento-direcao')
 const elementoSol = document.getElementById('sol');
 const elementoPressao = document.getElementById('pressao');
+let veioDoIp = false
 
 
 
@@ -36,9 +37,16 @@ function chegou(graus) {
 };
 // Função para exibir a cidade atual
 function mostralocal(dadoslocal) {
-    const cidadeaAtual = dadoslocal.localityInfo.administrative
-    const localAtual = cidadeaAtual[cidadeaAtual.length - 1].name;
-    elementoCidade.textContent = localAtual;
+
+    if (veioDoIp == true) {
+        elementoCidade.textContent = dadoslocal.locality;
+    } else {
+        const cidadeaAtual = dadoslocal.localityInfo.administrative
+        const localAtual = cidadeaAtual[cidadeaAtual.length - 1].name;
+        elementoCidade.textContent = localAtual;
+
+    }
+
 };
 
 // exibir
@@ -52,6 +60,28 @@ elementoVoltarButton.addEventListener('click', function () {
     elementoTelaPrevisao.classList.add('oculta');
     elementoTelaPrincipal.classList.remove('oculta');
 });
+
+function erroLocalizacao(error) {
+    elementoCidade.textContent = "Buscar localização"
+    const urlIp
+        = 'https://api.bigdatacloud.net/data/reverse-geocode-client?localityLanguage=pt'
+    fetch(urlIp).then(chegou).then(mostraPeloIp);
+
+};
+
+function mostraPeloIp(dadosIp) {
+    veioDoIp = true
+    const localIp = {
+        coords: {
+            longitude: dadosIp.longitude,
+            latitude: dadosIp.latitude
+        }
+    }
+    localizacao(localIp)
+
+}
+
+
 
 
 // Função para exibir os dados de previsão do tempo
@@ -132,43 +162,20 @@ function mostratempo(dadostempo) {
     const preMin = document.querySelectorAll('.premin');
     const detalheMin = document.querySelectorAll('.detalhe-min');
 
-    preMax[0].textContent = Math.round(dadostempo.daily.temperature_2m_max[0]) + '°';
-    preMin[0].textContent = Math.round(dadostempo.daily.temperature_2m_min[0]) + '°';
-    detalheMax[0].textContent = Math.round(dadostempo.daily.temperature_2m_max[0]) + '°';
-    detalheMin[0].textContent = Math.round(dadostempo.daily.temperature_2m_min[0]) + '°';
 
-    preMax[1].textContent = Math.round(dadostempo.daily.temperature_2m_max[1]) + '°';
-    preMin[1].textContent = Math.round(dadostempo.daily.temperature_2m_min[1]) + '°';
-    detalheMax[1].textContent = Math.round(dadostempo.daily.temperature_2m_max[1]) + '°';
-    detalheMin[1].textContent = Math.round(dadostempo.daily.temperature_2m_min[1]) + '°';
-
-    preMax[2].textContent = Math.round(dadostempo.daily.temperature_2m_max[2]) + '°';
-    preMin[2].textContent = Math.round(dadostempo.daily.temperature_2m_min[2]) + '°';
-    detalheMax[2].textContent = Math.round(dadostempo.daily.temperature_2m_max[2]) + '°';
-    detalheMin[2].textContent = Math.round(dadostempo.daily.temperature_2m_min[2]) + '°';
-
-    preMax[3].textContent = Math.round(dadostempo.daily.temperature_2m_max[3]) + '°';
-    preMin[3].textContent = Math.round(dadostempo.daily.temperature_2m_min[3]) + '°';
-    detalheMax[3].textContent = Math.round(dadostempo.daily.temperature_2m_max[3]) + '°';
-    detalheMin[3].textContent = Math.round(dadostempo.daily.temperature_2m_min[3]) + '°';
-
-    preMax[4].textContent = Math.round(dadostempo.daily.temperature_2m_max[4]) + '°';
-    preMin[4].textContent = Math.round(dadostempo.daily.temperature_2m_min[4]) + '°';
-    detalheMax[4].textContent = Math.round(dadostempo.daily.temperature_2m_max[4]) + '°';
-    detalheMin[4].textContent = Math.round(dadostempo.daily.temperature_2m_min[4]) + '°';
-    console.log(dadostempo.daily);
+    for (let i = 0; i <= 4; i++) {
+        preMax[i].textContent = Math.round(dadostempo.daily.temperature_2m_max[i]) + '°';
+        preMin[i].textContent = Math.round(dadostempo.daily.temperature_2m_min[i]) + '°';
 
 
-    previsao[2].textContent = new Date(dadostempo.daily.time[2]).toLocaleDateString('pt-BR', { weekday: 'short', timeZone: "UTC" });
-    previsao[3].textContent = new Date(dadostempo.daily.time[3]).toLocaleDateString('pt-BR', { weekday: 'short', timeZone: "UTC" });
-    previsao[4].textContent = new Date(dadostempo.daily.time[4]).toLocaleDateString('pt-BR', { weekday: 'short', timeZone: "UTC" });
+        detalheMax[i].textContent = Math.round(dadostempo.daily.temperature_2m_max[i]) + '°';
+        detalheMin[i].textContent = Math.round(dadostempo.daily.temperature_2m_min[i]) + '°';
+    } for (let i = 2; i <= 4; i++) {
+        const nomeDia = new Date(dadostempo.daily.time[i]).toLocaleDateString('pt-BR', { weekday: 'short', timeZone: "UTC" });
 
-    detalheNome[2].textContent = new Date(dadostempo.daily.time[2]).toLocaleDateString('pt-BR', { weekday: 'short', timeZone: "UTC" });
-    detalheNome[3].textContent = new Date(dadostempo.daily.time[3]).toLocaleDateString('pt-BR', { weekday: 'short', timeZone: "UTC" });
-    detalheNome[4].textContent = new Date(dadostempo.daily.time[4]).toLocaleDateString('pt-BR', { weekday: 'short', timeZone: "UTC" });
-
-
-
+        previsao[i].textContent = nomeDia
+        detalheNome[i].textContent = nomeDia
+    }
 
 
     const horaTexto = dadostempo.current.time;
@@ -213,8 +220,6 @@ function mostratempo(dadostempo) {
  </div>`;
     }
 
-
-    console.log(horaAtual)
 
     // CARD FINAL
     const uvHoje = Math.round(dadostempo.daily.uv_index_max[0]);
@@ -280,4 +285,4 @@ function mostratempo(dadostempo) {
 
 };
 
-navigator.geolocation.getCurrentPosition(localizacao);
+navigator.geolocation.getCurrentPosition(localizacao, erroLocalizacao);
