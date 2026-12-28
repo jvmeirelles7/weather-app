@@ -12,8 +12,9 @@
     <div class="tela-principal" id="tela-principal">
         <div class="tempo-atual">
             <div class="tempo-header">
-                <span>📍</span>
+                <img class="img-loc" src="imagem/loc.png" alt="">
                 <h1 class="local" id="cidade">Rio de janeiro</h1>
+                <button class="botao-cidade" id="btn-cidade"> <img class="img-seta" src="imagem/seta-baixo.png" alt=""></button>
             </div>
             <p class="graus" id="temperatura">30°</p>
             <div class="info-clima">
@@ -64,7 +65,7 @@
                 <div class="datas">
                     <h3 class="dias">Terça-feira</h3>
                     <span class="icone">☀️</span>
-                    <div class="pev-maxmin">
+                    <div class="prev-maxmin">
                         <p class="premax">--</p>
                         <p class="premin">--</p>
                     </div>
@@ -127,50 +128,51 @@
                 </div>
             </div>
         </div>
+    </div>
 
-        <!-- tela ocultar -->
+    <!-- tela ocultar -->
 
-        <div class="tela-previsao  oculta" id="tela-previ">
-            <h1>Previsão do tempo para 5 dias</h1>
-            <button class="voltar-button" id="voltar-button">Voltar</button>
+    <div class="tela-previsao  oculta" id="tela-previ">
+        <h1>Previsão do tempo para 5 dias</h1>
+        <button class="voltar-button" id="voltar-button">Voltar</button>
 
-            <div class="previsao-ocultar">
-                <h2>Previsão para 5 dias</h2>
-                <div class="detalhe-dia">
-                    <h3 class="detalhe-nome">Hoje</h3>
-                    <span class="detalhe-icone">🌧️</span>
-                    <p class="detalhe-max">7°</p>
-                    <p class="detalhe-min">0°</p>
-                </div>
-                <div class="detalhe-dia">
-                    <h3 class="detalhe-nome">Amanhã</h3>
-                    <span class="detalhe-icone">🌩️</span>
-                    <p class="detalhe-max">7°</p>
-                    <p class="detalhe-min">0°</p>
-                </div>
-                <div class="detalhe-dia">
-                    <h3 class="detalhe-nome">Sab</h3>
-                    <span class="detalhe-icone">☁️</span>
-                    <p class="detalhe-max">7°</p>
-                    <p class="detalhe-min">0°</p>
-                </div>
-                <div class="detalhe-dia">
-                    <h3 class="detalhe-nome">Dom</h3>
-                    <span class="detalhe-icone">☁️</span>
-                    <p class="detalhe-max">7°</p>
-                    <p class="detalhe-min">0°</p>
+        <div class="previsao-ocultar">
+            <h2>Previsão para 5 dias</h2>
+            <div class="detalhe-dia">
+                <h3 class="detalhe-nome">Hoje</h3>
+                <span class="detalhe-icone">🌧️</span>
+                <p class="detalhe-max">7°</p>
+                <p class="detalhe-min">0°</p>
+            </div>
+            <div class="detalhe-dia">
+                <h3 class="detalhe-nome">Amanhã</h3>
+                <span class="detalhe-icone">🌩️</span>
+                <p class="detalhe-max">7°</p>
+                <p class="detalhe-min">0°</p>
+            </div>
+            <div class="detalhe-dia">
+                <h3 class="detalhe-nome">Sab</h3>
+                <span class="detalhe-icone">☁️</span>
+                <p class="detalhe-max">7°</p>
+                <p class="detalhe-min">0°</p>
+            </div>
+            <div class="detalhe-dia">
+                <h3 class="detalhe-nome">Dom</h3>
+                <span class="detalhe-icone">☁️</span>
+                <p class="detalhe-max">7°</p>
+                <p class="detalhe-min">0°</p>
 
-                </div>
-                <div class="detalhe-dia">
-                    <h3 class="detalhe-nome">seg</h3>
-                    <span class="detalhe-icone">☁️</span>
-                    <p class="detalhe-max">7°</p>
-                    <p class="detalhe-min">0°</p>
-                </div>
+            </div>
+            <div class="detalhe-dia">
+                <h3 class="detalhe-nome">seg</h3>
+                <span class="detalhe-icone">☁️</span>
+                <p class="detalhe-max">7°</p>
+                <p class="detalhe-min">0°</p>
             </div>
         </div>
+    </div>
 
-        <script src="script.js"></script>
+    <script src="script.js"></script>
 </body>
 
 </html>
