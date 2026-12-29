@@ -58,10 +58,6 @@ body {
     padding: 0 0 5px 8px;
 }
 
-.img-seta {
-    width: 13px;
-    height: 13px;
-}
 
 .graus {
     font-size: 6rem;
@@ -266,6 +262,49 @@ body {
     padding-top: 4px;
 }
 
+.botao-lista {
+    position: fixed;
+    left: 10px;
+    bottom: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    padding: 0;
+    width: 37px;
+    height: 37px;
+    font-size: 25px;
+    border-radius: 50%;
+    background-color: rgb(12, 34, 67);
+    border: solid 0.5px rgba(148, 200, 218, 0.159);
+    border-bottom: solid 1px rgba(250, 250, 250, 0.21);
+    border-top: solid 1px rgba(250, 250, 250, 0.192);
+}
+
+.salvos-lista {
+    width: 25px;
+    height: 20px;
+}
+
+.botao-add {
+    position: fixed;
+    right: 10px;
+    bottom: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    padding: 0;
+    width: 37px;
+    height: 37px;
+    font-size: 30px;
+    border-radius: 50%;
+    background-color: rgb(12, 34, 67);
+    color: var(--texto-secundario);
+    border: solid 0.5px rgba(148, 200, 218, 0.159);
+    border-bottom: solid 1px rgba(250, 250, 250, 0.21);
+    border-top: solid 1px rgba(250, 250, 250, 0.192);
+}
 
 /* BOTAO PRA PAGINA OCULTA */
 .prev-button {
