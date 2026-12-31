@@ -23,9 +23,15 @@ body {
     min-height: 100vh;
     font-family: sans-serif;
     color: var(--texto);
-    background-color: var(--fundo);
-    background-image: url("imagem/noite/noite.png");
-    background-size: 100% 30%;
+}
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background-image: url("imagem/noite/nublado-noite.png");
+    background-size: cover;
+    background-position: center;
     background-repeat: no-repeat;
 }
 
