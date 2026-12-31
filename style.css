@@ -216,6 +216,31 @@ body {
     font-weight: 200;
 }
 
+
+
+/* =========================================================
+   TEMA 6: TEMPESTADE COM RELÂMPAGO
+   ========================================================= */
+.clima-bg.tema-tempestade {
+    background: linear-gradient(180deg, #0b0e14 0%, #151c28 50%, #010a18 100%);
+}
+
+.clima-bg.tema-tempestade .clima-foto {
+    opacity: 0.18;
+    filter: grayscale(0.85) brightness(0.45) contrast(1.2);
+}
+
+.clima-bg.tema-tempestade ~ .nuvens-loop {
+    mix-blend-mode: screen;
+    opacity: 0.55;
+    height: 68vh;
+    filter: grayscale(0.9) brightness(0.5) contrast(1.4);
+}
+
+.clima-bg.tema-tempestade ~ .nuvens-loop .nuvem-metade {
+    background-image: url("imagem/nuvens-densas.jpeg");
+}
+
 /* =========================================================
    CARDS (SOBEM POR CIMA DA NUVEM AO ROLAR A TELA)
    ========================================================= */
@@ -308,7 +333,6 @@ button {
 .previsao {
     margin: 10px;
     padding: 0 13px 13px;
-    background-color: var(--cards);
     border: 1px solid #ffffff17;
     border-radius: 15px;
 }
@@ -368,7 +392,6 @@ button {
 .horas {
     margin: 10px;
     padding: 15px 0;
-    background-color: var(--cards);
     border: 1px solid var(--borda);
     border-radius: 10px;
 }
@@ -458,7 +481,6 @@ button {
     gap: 10px;
     min-height: 90px;
     padding: 15px;
-    background-color: var(--cards);
     border-radius: 15px;
 }
 
@@ -504,7 +526,7 @@ button {
     color: var(--texto-secundario);
     background-color: rgba(12, 34, 67, 0.75);
     backdrop-filter: blur(10px);
-    border: rgba(227, 227, 227, 0.197);
+    border: 1px solid rgba(227, 227, 227, 0.2);
     border-top: 1px solid rgba(227, 227, 227, 0.438);
     border-bottom: 1px solid rgba(227, 227, 227, 0.449);
     border-radius: 50%;
@@ -527,7 +549,7 @@ button {
 }
 
 .salvos-lista {
-    width: 33px;
+    width: 30px;
     object-fit: contain;
 }
 
