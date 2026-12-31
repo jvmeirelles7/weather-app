@@ -27,14 +27,20 @@ body {
 }
 
 
-
+/* =========================================================
+   SISTEMA DE CLIMA COMPLETO (NUVEM NA FRENTE DO 39° + SCROLL)
+   ========================================================= */
 .clima-bg {
     position: fixed;
-    inset: 0;
-    z-index: -1;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    z-index: -2;
     pointer-events: none;
     overflow: hidden;
-    background-color: #034978;
+    background-color: #011128;
+    transition: background 0.8s ease;
 }
 
 .clima-foto {
@@ -48,49 +54,199 @@ body {
     background-repeat: no-repeat;
     -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 42%, rgba(0, 0, 0, 0) 100%);
     mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 42%, rgba(0, 0, 0, 0) 100%);
+    transition: opacity 0.8s ease, filter 0.8s ease;
 }
 
-.nuvens-reais {
-    position: absolute;
+/* --- TEXTO DO TOPO (FICA ATRÁS DA NÉVOA SUAVE) --- */
+.tempo-atual {
+    position: relative;
+    z-index: 1;
+}
+
+.local,
+.graus,
+#condicao,
+#max-min {
+    color: #ffffff;
+    text-shadow: 0 2px 14px rgba(1, 17, 40, 0.55);
+}
+
+/* --- NUVEM PASSANDO POR CIMA DO 39° COMO NÉVOA TRANSPARENTE --- */
+.nuvens-loop {
+    position: fixed;
     top: 0;
     left: 0;
     width: 200%;
-    height: 55vh;
+    height: 44vh;
+    z-index: -1;
+    display: flex;
     pointer-events: none;
-    background-image: url("imagem/nuvens-textura.jpeg"); /* Salve a imagem gerada com esse nome */
-    background-size: 50% 100%;
-    background-repeat: repeat-x;
-    mix-blend-mode: screen; /* Faz o fundo preto sumir e deixa só a nuvem branca */
-    opacity: 0.45;
-    -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 30%, rgba(0,0,0,0) 95%);
-    mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 30%, rgba(0,0,0,0) 95%);
-    animation: deslizarNuvemReal 30s linear infinite;
+    mix-blend-mode: screen;
+    opacity: 0.26;
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 40%, rgba(0, 0, 0, 0) 98%);
+    mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 40%, rgba(0, 0, 0, 0) 98%);
+    will-change: transform;
+    animation: deslizarEspelhado 35s linear infinite;
+    transition: opacity 0.8s ease, filter 0.8s ease;
 }
 
-@keyframes deslizarNuvemReal {
-    0%   { transform: translate3d(0, 0, 0); }
-    100% { transform: translate3d(-50%, 0, 0); }
+.nuvem-metade {
+    width: 50%;
+    height: 100%;
+    background-image: url("imagem/nuvens-textura.jpeg");
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
 }
 
-/* Ajuste da nuvem real em cada um dos 4 temas */
-.clima-bg.tema-dia .nuvens-reais {
-    mix-blend-mode: screen;
-    opacity: 0.45;
+.nuvem-espelho {
+    transform: scaleX(-1);
 }
-.clima-bg.tema-entardecer .nuvens-reais {
-    mix-blend-mode: screen;
-    opacity: 0.65;
-    filter: sepia(0.6) hue-rotate(305deg) saturate(2);
+
+@keyframes deslizarEspelhado {
+    from {
+        transform: translate3d(0, 0, 0);
+    }
+
+    to {
+        transform: translate3d(-50%, 0, 0);
+    }
 }
-.clima-bg.tema-noite .nuvens-reais {
+
+/* =========================================================
+   TEMA 1: DIA COM SOL
+   ========================================================= */
+.clima-bg.tema-dia {
+    background: linear-gradient(180deg, #1b4b8c 0%, #0a254d 45%, #011128 100%);
+}
+
+.clima-bg.tema-dia .clima-foto {
+    opacity: 1;
+}
+
+.clima-bg.tema-dia~.nuvens-loop {
+    mix-blend-mode: screen;
+    opacity: 0.26;
+}
+
+/* =========================================================
+   TEMA 2: FIM DE TARDE / CREPÚSCULO
+   ========================================================= */
+.clima-bg.tema-entardecer {
+    background: linear-gradient(180deg, #3c3a63 0%, #5b517a 45%, #846a82 78%, #011128 100%);
+}
+
+.clima-bg.tema-entardecer .clima-foto {
+    opacity: 0.55;
+    filter: sepia(0.35) saturate(1.3);
+}
+
+.clima-bg.tema-entardecer~.nuvens-loop {
     mix-blend-mode: screen;
     opacity: 0.35;
+    filter: sepia(0.6) hue-rotate(305deg) saturate(2);
+}
+
+/* =========================================================
+   TEMA 3: NOITE LIMPA
+   ========================================================= */
+.clima-bg.tema-noite {
+    background: linear-gradient(180deg, #0b0d17 0%, #060e20 50%, #011128 100%);
+}
+
+.clima-bg.tema-noite .clima-foto {
+    opacity: 1;
+}
+
+.clima-bg.tema-noite~.nuvens-loop {
+    mix-blend-mode: screen;
+    opacity: 0.16;
     filter: hue-rotate(210deg) brightness(0.6);
 }
-.clima-bg.tema-chuva .nuvens-reais {
+
+/* =========================================================
+   TEMA 4: CHUVA / TEMPESTADE DENSA
+   ========================================================= */
+.clima-bg.tema-chuva {
+    background: linear-gradient(180deg, #161d29 0%, #222d3d 50%, #011128 100%);
+}
+
+.clima-bg.tema-chuva .clima-foto {
+    opacity: 0.35;
+    filter: grayscale(0.6) brightness(0.7);
+}
+
+.clima-bg.tema-chuva~.nuvens-loop {
     mix-blend-mode: screen;
-    opacity: 0.55;
-    filter: grayscale(0.7) brightness(0.75);
+    opacity: 0.35;
+    height: 62vh;
+    filter: grayscale(0.7) brightness(0.8);
+}
+
+.clima-bg.tema-chuva~.nuvens-loop .nuvem-metade {
+    background-image: url("imagem/nuvens-densas.jpeg");
+}
+
+/* TEMA 5: DIA NUBLADO */
+.clima-bg.tema-nublado-dia {
+    background: linear-gradient(180deg, #46598a 0%, #5a74a6 35%, #5f86c6 68%, #3f5e96 100%);
+}
+
+.clima-bg.tema-nublado-dia .clima-foto {
+    opacity: 0.45;
+    filter: saturate(0.8);
+}
+
+.clima-bg.tema-nublado-dia ~ .nuvens-loop {
+    height: 46vh;
+    filter: brightness(0.72) contrast(1.5) saturate(0.7);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 45%, transparent 90%);
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 45%, transparent 90%);
+}
+.clima-bg.tema-nublado-dia ~ .tela-principal #max-min {
+    color: #e3eefc;
+    font-size: 15px;
+}
+
+.clima-bg.tema-nublado-dia~.nuvens-loop .nuvem-metade {
+    background-image: url("imagem/nuvens-densas.jpeg");
+}
+
+.clima-bg.tema-nublado-dia~.tela-principal .graus {
+    color: #e8f4ff;
+    font-weight: 200;
+}
+
+/* =========================================================
+   CARDS (SOBEM POR CIMA DA NUVEM AO ROLAR A TELA)
+   ========================================================= */
+.previsao,
+.horas,
+.card-item {
+    position: relative;
+    z-index: 4;
+    background: rgba(1, 17, 40, 0.72);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.clima-bg.tema-nublado-dia~.tela-principal .previsao,
+.clima-bg.tema-nublado-dia~.tela-principal .horas,
+.clima-bg.tema-nublado-dia~.tela-principal .card-item {
+    background: rgba(30, 52, 100, 0.38);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+/* =========================================================
+   CHUVA CANVAS (POR CIMA DA NUVEM E ATRÁS DOS CARDS)
+   ========================================================= */
+#chuva-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 3;
+    pointer-events: none;
 }
 
 
@@ -110,7 +266,7 @@ button {
    ========================= */
 .tempo-atual {
     padding: 15px;
-    margin-bottom: 100px;
+    margin-bottom: 150px;
 }
 
 .tempo-header {
@@ -118,6 +274,7 @@ button {
     align-items: center;
     margin: 0;
 }
+
 .local {
     font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
     font-size: 15px;

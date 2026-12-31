@@ -9,11 +9,17 @@
 </head>
 
 <body>
-<div id="clima-bg" class="clima-bg tema-dia">
-    <div class="clima-foto" id="clima-foto"></div>
-    <div class="nuvens-reais" id="nuvens-reais"></div>
-    <canvas id="chuva-canvas"></canvas>
-</div>
+    <div id="clima-bg" class="clima-bg tema-dia">
+        <div class="clima-foto" id="clima-foto"></div>
+        <canvas id="chuva-canvas"></canvas>
+    </div>
+
+    <!-- Agora fica na frente do 39° como uma névoa transparente -->
+    <div class="nuvens-loop" id="nuvens-reais">
+        <div class="nuvem-metade"></div>
+        <div class="nuvem-metade nuvem-espelho"></div>
+    </div>
+
 
 
     <div class="tela-principal" id="tela-principal">

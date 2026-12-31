@@ -24,7 +24,7 @@ function localizacao(loc) {
     const longitude = loc.coords.longitude;
     const temp = 'https://api.open-meteo.com/v1/forecast?latitude='
         + latitude + '&longitude=' + longitude
-        + '&daily=temperature_2m_max,temperature_2m_min,uv_index_max,uv_index_clear_sky_max,apparent_temperature_min,apparent_temperature_max,sunset,sunrise,daylight_duration,sunshine_duration&current=weather_code,is_day,temperature_2m,relative_humidity_2m,apparent_temperature,wind_speed_10m,wind_direction_10m,pressure_msl&hourly=temperature_2m,weather_code,wind_speed_10m&timezone=auto';
+        + '&daily=temperature_2m_max,temperature_2m_min,uv_index_max,uv_index_clear_sky_max,apparent_temperature_min,apparent_temperature_max,sunset,sunrise,daylight_duration,sunshine_duration&current=weather_code,is_day,temperature_2m,relative_humidity_2m,apparent_temperature,wind_speed_10m,wind_direction_10m,pressure_msl,cloud_cover&hourly=temperature_2m,weather_code,wind_speed_10m&timezone=auto';
     fetch(temp).then(chegou).then(mostratempo);
 
     const local = 'https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=' + latitude + '&longitude=' + longitude + '&localityLanguage=pt';
@@ -94,7 +94,7 @@ function mostratempo(dadostempo) {
     // maxima e minima do dia atual
     const maximaHoje = dadostempo.daily.temperature_2m_max[0];
     const minimaHoje = dadostempo.daily.temperature_2m_min[0];
-    elementoMaxMin.textContent = 'Max. ' + Math.round(maximaHoje) + '°' + ' / ' + ' Min. ' + Math.round(minimaHoje) + '°';
+    elementoMaxMin.textContent = 'Máx. ' + Math.round(maximaHoje) + '°' + ' / ' + 'Mín. ' + Math.round(minimaHoje) + '°';
 
     // Codicao do tempo
     const condicao = dadostempo.current.weather_code;
@@ -211,7 +211,7 @@ function mostratempo(dadostempo) {
  <div class="horas-item">
  <p class="hora-nome">${n === 0 ? "Agora" : hora}</p>
  <svg class="hora-linha" viewBox="0 0 100 40" preserveAspectRatio="none">
-<path d="M0 ${antes} L50 ${y} L100 ${depois}" style="fill:none; stroke:hashtag#ff7a45; stroke-width:2px" vector-effect="non-scaling-stroke"/>
+<path d="M0 ${antes} L50 ${y} L100 ${depois}" style="fill:none; stroke:#ff7a45; stroke-width:2px" vector-effect="non-scaling-stroke"/>
  ${ponto}
  </svg>
  <p class="hora-temp">${temp}°</p>
@@ -246,7 +246,6 @@ function mostratempo(dadostempo) {
     elementoVento.textContent = Math.round(ventoAtual) + ' km/h'
 
     const direcaoGraus = dadostempo.current.wind_direction_10m;
-    elementoVentoDirecao.textContent = direcaoGraus
     if (direcaoGraus <= 22.5) {
         elementoVentoDirecao.textContent = 'Norte'
     }
@@ -283,12 +282,7 @@ function mostratempo(dadostempo) {
     elementoSol.textContent = (nascerHoje.slice(11))
 
 
-
-
-
-
-
-    atualizarFundoClima(ehDia, condicao, horaAtual);
+    atualizarFundoClima(ehDia, condicao, horaAtual, dadostempo.current.cloud_cover);
 
 
 };
@@ -298,11 +292,8 @@ navigator.geolocation.getCurrentPosition(localizacao, erroLocalizacao);
 
 
 
-
-
-
 // =========================================================
-// CONTROLE DOS 4 TEMAS DE CLIMA + CHUVA ANIMADA
+// CONTROLE DOS TEMAS DE CLIMA + CHUVA ANIMADA
 // =========================================================
 const climaBg = document.getElementById('clima-bg');
 const climaFoto = document.getElementById('clima-foto');
@@ -313,7 +304,7 @@ const ctxChuva = canvasChuva.getContext('2d');
 // Suas imagens locais
 const FOTOS_CLIMA = {
     sol: 'imagem/dia/ceu-limpo.jpeg',        // Confira se o arquivo na pasta é .jpeg ou .png
-    noite: 'imagem/noite/noite-nublada.png'
+    noite: 'imagem/noite/ceu-limpo-noite.jpeg'
 };
 
 let gotas = [];
@@ -365,40 +356,46 @@ function animarChuva() {
 }
 animarChuva();
 
-function atualizarFundoClima(ehDia, codigoClima, horaAtual) {
+function atualizarFundoClima(ehDia, codigoClima, horaAtual, nebulosidade) {
     const estaChovendo = [51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82, 95, 96, 97, 99].includes(codigoClima);
     const chuvaForte = [65, 67, 82, 95, 96, 97, 99].includes(codigoClima);
     const muitoNublado = [3, 45, 48].includes(codigoClima);
-    const parcialmenteNublado = [1, 2].includes(codigoClima);
 
     // Horários: Fim de tarde (17h às 19h) | Noite (20h às 04h ou ehDia === 0)
     const ehEntardecer = ehDia === 1 && (horaAtual >= 17 && horaAtual <= 19);
     const ehNoite = ehDia === 0 || horaAtual >= 20 || horaAtual <= 4;
 
     // Limpa temas anteriores
-    climaBg.classList.remove('tema-dia', 'tema-entardecer', 'tema-noite', 'tema-chuva');
+    climaBg.classList.remove('tema-dia', 'tema-entardecer', 'tema-noite', 'tema-chuva', 'tema-nublado-dia');
 
-    if (estaChovendo || muitoNublado) {
-        // TEMA 4: Chuva ou dia fechado escuro
+    if (estaChovendo) {
+        // TEMA 4: Chuva ou tempestade
         climaBg.classList.add('tema-chuva');
         climaFoto.style.backgroundImage = `url("${FOTOS_CLIMA.noite}")`;
-        nuvensReais.style.opacity = '0.75';
     } else if (ehNoite) {
-        // TEMA 3: Noite nublada/estrelada
+        // TEMA 3: Noite
         climaBg.classList.add('tema-noite');
         climaFoto.style.backgroundImage = `url("${FOTOS_CLIMA.noite}")`;
-        nuvensReais.style.opacity = parcialmenteNublado ? '0.45' : '0.22';
+    } else if (muitoNublado) {
+        // TEMA 5: Dia nublado
+        climaBg.classList.add('tema-nublado-dia');
+        climaFoto.style.backgroundImage = `url("${FOTOS_CLIMA.sol}")`;
     } else if (ehEntardecer) {
-        // TEMA 2: Fim de tarde / Crepúsculo
+        // TEMA 2: Fim de tarde
         climaBg.classList.add('tema-entardecer');
         climaFoto.style.backgroundImage = `url("${FOTOS_CLIMA.sol}")`;
-        nuvensReais.style.opacity = '0.60';
     } else {
         // TEMA 1: Dia com sol
         climaBg.classList.add('tema-dia');
         climaFoto.style.backgroundImage = `url("${FOTOS_CLIMA.sol}")`;
-        // Pouquíssimas nuvens suaves no céu limpo, e mais visíveis se parcialmente nublado
-        nuvensReais.style.opacity = parcialmenteNublado ? '0.50' : '0.28';
+    }
+
+    // A força das nuvens acompanha a quantidade real no céu (0 a 100%)
+    if (estaChovendo) {
+        nuvensReais.style.opacity = '0.75';
+    } else {
+        const forca = ehNoite ? 0.2 : 0.3;
+        nuvensReais.style.opacity = 0.05 + (nebulosidade / 100) * forca;
     }
 
     // Controle das gotas de chuva
