@@ -1,6 +1,7 @@
 /* =========================
    CORES
    ========================= */
+/* Seu :root original continua intacto como padrão */
 :root {
     --fundo: #011128;
     --fundo-secundario: #052451;
@@ -24,16 +25,76 @@ body {
     font-family: sans-serif;
     color: var(--texto);
 }
-body::before {
-    content: "";
+
+
+
+.clima-bg {
     position: fixed;
     inset: 0;
     z-index: -1;
-    background-image: url("imagem/dia/ceu-limpo.png");
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
+    pointer-events: none;
+    overflow: hidden;
+    background-color: #034978;
 }
+
+.clima-foto {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 75vh;
+    background-size: cover;
+    background-position: center top;
+    background-repeat: no-repeat;
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 42%, rgba(0, 0, 0, 0) 100%);
+    mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 42%, rgba(0, 0, 0, 0) 100%);
+}
+
+.nuvens-reais {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 200%;
+    height: 55vh;
+    pointer-events: none;
+    background-image: url("imagem/nuvens-textura.jpeg"); /* Salve a imagem gerada com esse nome */
+    background-size: 50% 100%;
+    background-repeat: repeat-x;
+    mix-blend-mode: screen; /* Faz o fundo preto sumir e deixa só a nuvem branca */
+    opacity: 0.45;
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 30%, rgba(0,0,0,0) 95%);
+    mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 30%, rgba(0,0,0,0) 95%);
+    animation: deslizarNuvemReal 30s linear infinite;
+}
+
+@keyframes deslizarNuvemReal {
+    0%   { transform: translate3d(0, 0, 0); }
+    100% { transform: translate3d(-50%, 0, 0); }
+}
+
+/* Ajuste da nuvem real em cada um dos 4 temas */
+.clima-bg.tema-dia .nuvens-reais {
+    mix-blend-mode: screen;
+    opacity: 0.45;
+}
+.clima-bg.tema-entardecer .nuvens-reais {
+    mix-blend-mode: screen;
+    opacity: 0.65;
+    filter: sepia(0.6) hue-rotate(305deg) saturate(2);
+}
+.clima-bg.tema-noite .nuvens-reais {
+    mix-blend-mode: screen;
+    opacity: 0.35;
+    filter: hue-rotate(210deg) brightness(0.6);
+}
+.clima-bg.tema-chuva .nuvens-reais {
+    mix-blend-mode: screen;
+    opacity: 0.55;
+    filter: grayscale(0.7) brightness(0.75);
+}
+
+
+
 
 button {
     -webkit-tap-highlight-color: transparent;
@@ -57,12 +118,6 @@ button {
     align-items: center;
     margin: 0;
 }
-
-.img-loc {
-    width: 28px;
-    height: 28px;
-}
-
 .local {
     font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
     font-size: 15px;

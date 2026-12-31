@@ -9,10 +9,16 @@
 </head>
 
 <body>
+<div id="clima-bg" class="clima-bg tema-dia">
+    <div class="clima-foto" id="clima-foto"></div>
+    <div class="nuvens-reais" id="nuvens-reais"></div>
+    <canvas id="chuva-canvas"></canvas>
+</div>
+
+
     <div class="tela-principal" id="tela-principal">
         <div class="tempo-atual">
             <div class="tempo-header">
-                <img class="img-loc" src="imagem/loc.png" alt="">
                 <h1 class="local" id="cidade">Rio de janeiro</h1>
             </div>
             <p class="graus" id="temperatura">30°</p>
@@ -133,7 +139,9 @@
                 <path d="M12 5v14M5 12h14" />
             </svg>
         </button>
-
+        <button class="botao-lista" id="salvos" aria-label="Cidades salvas">
+            <img class="salvos-lista" src="imagem/marcador.png" alt="">
+        </button>
     </div>
 
     <!-- tela ocultar -->

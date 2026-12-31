@@ -283,6 +283,130 @@ function mostratempo(dadostempo) {
     elementoSol.textContent = (nascerHoje.slice(11))
 
 
+
+
+
+
+
+    atualizarFundoClima(ehDia, condicao, horaAtual);
+
+
 };
 
 navigator.geolocation.getCurrentPosition(localizacao, erroLocalizacao);
+
+
+
+
+
+
+
+// =========================================================
+// CONTROLE DOS 4 TEMAS DE CLIMA + CHUVA ANIMADA
+// =========================================================
+const climaBg = document.getElementById('clima-bg');
+const climaFoto = document.getElementById('clima-foto');
+const nuvensReais = document.getElementById('nuvens-reais');
+const canvasChuva = document.getElementById('chuva-canvas');
+const ctxChuva = canvasChuva.getContext('2d');
+
+// Suas imagens locais
+const FOTOS_CLIMA = {
+    sol: 'imagem/dia/ceu-limpo.jpeg',        // Confira se o arquivo na pasta é .jpeg ou .png
+    noite: 'imagem/noite/noite-nublada.png'
+};
+
+let gotas = [];
+let qtdGotasAtual = 0;
+
+function redimensionarChuva() {
+    canvasChuva.width = window.innerWidth;
+    canvasChuva.height = window.innerHeight;
+}
+window.addEventListener('resize', redimensionarChuva);
+redimensionarChuva();
+
+function configurarGotas(quantidade) {
+    qtdGotasAtual = quantidade;
+    gotas = [];
+    for (let i = 0; i < quantidade; i++) {
+        gotas.push({
+            x: Math.random() * canvasChuva.width,
+            y: Math.random() * canvasChuva.height,
+            length: Math.random() * 14 + 12,
+            speed: Math.random() * 6 + 9,
+            opacity: Math.random() * 0.28 + 0.12
+        });
+    }
+}
+
+function animarChuva() {
+    ctxChuva.clearRect(0, 0, canvasChuva.width, canvasChuva.height);
+    if (qtdGotasAtual > 0) {
+        for (let g of gotas) {
+            ctxChuva.beginPath();
+            ctxChuva.strokeStyle = `rgba(215, 230, 255, ${g.opacity})`;
+            ctxChuva.lineWidth = 1.1;
+            ctxChuva.lineCap = 'round';
+            ctxChuva.moveTo(g.x, g.y);
+            ctxChuva.lineTo(g.x - 0.8, g.y + g.length);
+            ctxChuva.stroke();
+
+            g.x -= 0.8;
+            g.y += g.speed;
+
+            if (g.y > canvasChuva.height) {
+                g.y = -g.length;
+                g.x = Math.random() * canvasChuva.width;
+            }
+        }
+    }
+    requestAnimationFrame(animarChuva);
+}
+animarChuva();
+
+function atualizarFundoClima(ehDia, codigoClima, horaAtual) {
+    const estaChovendo = [51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82, 95, 96, 97, 99].includes(codigoClima);
+    const chuvaForte = [65, 67, 82, 95, 96, 97, 99].includes(codigoClima);
+    const muitoNublado = [3, 45, 48].includes(codigoClima);
+    const parcialmenteNublado = [1, 2].includes(codigoClima);
+
+    // Horários: Fim de tarde (17h às 19h) | Noite (20h às 04h ou ehDia === 0)
+    const ehEntardecer = ehDia === 1 && (horaAtual >= 17 && horaAtual <= 19);
+    const ehNoite = ehDia === 0 || horaAtual >= 20 || horaAtual <= 4;
+
+    // Limpa temas anteriores
+    climaBg.classList.remove('tema-dia', 'tema-entardecer', 'tema-noite', 'tema-chuva');
+
+    if (estaChovendo || muitoNublado) {
+        // TEMA 4: Chuva ou dia fechado escuro
+        climaBg.classList.add('tema-chuva');
+        climaFoto.style.backgroundImage = `url("${FOTOS_CLIMA.noite}")`;
+        nuvensReais.style.opacity = '0.75';
+    } else if (ehNoite) {
+        // TEMA 3: Noite nublada/estrelada
+        climaBg.classList.add('tema-noite');
+        climaFoto.style.backgroundImage = `url("${FOTOS_CLIMA.noite}")`;
+        nuvensReais.style.opacity = parcialmenteNublado ? '0.45' : '0.22';
+    } else if (ehEntardecer) {
+        // TEMA 2: Fim de tarde / Crepúsculo
+        climaBg.classList.add('tema-entardecer');
+        climaFoto.style.backgroundImage = `url("${FOTOS_CLIMA.sol}")`;
+        nuvensReais.style.opacity = '0.60';
+    } else {
+        // TEMA 1: Dia com sol
+        climaBg.classList.add('tema-dia');
+        climaFoto.style.backgroundImage = `url("${FOTOS_CLIMA.sol}")`;
+        // Pouquíssimas nuvens suaves no céu limpo, e mais visíveis se parcialmente nublado
+        nuvensReais.style.opacity = parcialmenteNublado ? '0.50' : '0.28';
+    }
+
+    // Controle das gotas de chuva
+    if (chuvaForte) {
+        configurarGotas(220);
+    } else if (estaChovendo) {
+        configurarGotas(75);
+    } else {
+        configurarGotas(0);
+    }
+}
