@@ -29,10 +29,15 @@ body::before {
     position: fixed;
     inset: 0;
     z-index: -1;
-    background-image: url("imagem/noite/nublado-noite.png");
+    background-image: url("imagem/dia/ceu-limpo.png");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
+}
+
+button {
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
 }
 
 .tela-principal {
