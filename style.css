@@ -278,7 +278,7 @@ button {
 .local {
     font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
     font-size: 15px;
-    padding: 0 0 5px 8px;
+    padding: 35px 0 0 8px;
 }
 
 .graus {
@@ -290,6 +290,7 @@ button {
 
 .info-clima {
     font-size: 12px;
+    padding: 2px;
 }
 
 #condicao {
