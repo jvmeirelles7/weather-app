@@ -24,8 +24,8 @@ body {
     font-family: sans-serif;
     color: var(--texto);
     background-color: var(--fundo);
-    background-image: url("imagem/dia/ceu-limpo.png");
-    background-size: 100% 60%;
+    background-image: url("imagem/noite/noite.png");
+    background-size: 100% 30%;
     background-repeat: no-repeat;
 }
 
@@ -274,15 +274,15 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 35px;
-    height: 35px;
+    width: 45px;
+    height: 45px;
     padding: 0;
     color: var(--texto-secundario);
     background-color: rgba(12, 34, 67, 0.75);
     backdrop-filter: blur(10px);
-    border: 1px solid rgba(250, 250, 250, 0.15);
-    border-top: 1px solid rgba(220, 236, 245, 0.347);
-    border-bottom: 1px solid rgba(220, 236, 245, 0.201);
+    border: rgba(227, 227, 227, 0.197);
+    border-top: 1px solid rgba(227, 227, 227, 0.438);
+    border-bottom: 1px solid rgba(227, 227, 227, 0.449);
     border-radius: 50%;
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
     cursor: pointer;
@@ -303,8 +303,7 @@ body {
 }
 
 .salvos-lista {
-    width: 29px;
-    height: 15px;
+    width: 33px;
     object-fit: contain;
 }
 
