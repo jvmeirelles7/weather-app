@@ -1,6 +1,7 @@
 /* =========================
    CORES
    ========================= */
+/* Seu :root original continua intacto como padrão */
 :root {
     --fundo: #011128;
     --fundo-secundario: #052451;
@@ -25,27 +26,17 @@ body {
     color: var(--texto);
 }
 
+
 /* =========================================================
-   SISTEMA DE CLIMA FIXO + 3 CAMADAS DE NUVENS EM PARALAXE
+   SISTEMA DE CLIMA COMPLETO (NUVEM NA FRENTE DO 39° + SCROLL)
    ========================================================= */
-/* Começa suave e sem faixa preta enquanto a API carrega */
-.clima-bg.carregando .clima-foto,
-.clima-bg.carregando .nuvens-paralaxe {
-    opacity: 0 !important;
-    transition: none !important;
-}
-
-.clima-bg.carregando {
-    transition: none !important;
-}
-
 .clima-bg {
     position: fixed;
-    inset: 0;
+    top: 0;
+    left: 0;
     width: 100%;
     height: 100vh;
     z-index: -2;
-    isolation: isolate;
     pointer-events: none;
     overflow: hidden;
     background-color: #011128;
@@ -54,172 +45,22 @@ body {
 
 .clima-foto {
     position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100vh;
-    background-size: cover;
-    background-position: center top;
-    background-repeat: no-repeat;
-    opacity: 0.55;
-    -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.72) 48%, transparent 96%);
-    mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.72) 48%, transparent 96%);
-}
-
-.nuvens-paralaxe {
-    position: fixed;
     top: 0;
     left: 0;
     width: 100%;
-    height: 68vh;
-    z-index: 0;
-    pointer-events: none;
-    overflow: hidden;
-    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 16%, rgba(0, 0, 0, 0.65) 58%, transparent 100%);
-    mask-image: linear-gradient(to bottom, transparent 0%, #000 16%, rgba(0, 0, 0, 0.65) 58%, transparent 100%);
-}
-
-.nuvem-camada {
-    position: absolute;
-    left: 0;
-    width: 100%;
-    mix-blend-mode: screen;
-    opacity: 0;
+    height: 75vh;
+    background-size: cover;
+    background-position: center top;
+    background-repeat: no-repeat;
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 42%, rgba(0, 0, 0, 0) 100%);
+    mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 42%, rgba(0, 0, 0, 0) 100%);
     transition: opacity 0.8s ease, filter 0.8s ease;
 }
 
-.nuvem-trilho {
-    display: flex;
-    width: 200%;
-    height: 100%;
-    will-change: transform;
-}
-
-.nuvem-parte {
-    width: 50%;
-    height: 100%;
-    background-image: var(--nuvem-img, url("imagem/nuvens-textura.jpeg"));
-    background-size: 100% 100%;
-    background-repeat: no-repeat;
-    background-position: center;
-}
-
-.camada-1 {
-    top: 3vh;
-    height: 20vh;
-}
-
-.camada-1 .nuvem-trilho {
-    animation: loopNuvem 68s linear infinite;
-}
-
-.camada-2 {
-    top: 12vh;
-    height: 27vh;
-}
-
-.camada-2 .nuvem-trilho {
-    animation: loopNuvem 44s linear infinite reverse;
-}
-
-.camada-3 {
-    top: 21vh;
-    height: 31vh;
-}
-
-.camada-3 .nuvem-trilho {
-    animation: loopNuvem 30s linear infinite;
-}
-
-@keyframes loopNuvem {
-    from {
-        transform: translate3d(0, 0, 0);
-    }
-
-    to {
-        transform: translate3d(-50%, 0, 0);
-    }
-}
-
-/* Textura por clima */
-.clima-bg.textura-fina {
-    --nuvem-img: url("imagem/nuvens-textura.jpeg");
-}
-
-.clima-bg.textura-densa {
-    --nuvem-img: url("imagem/nuvens-densas.png");
-}
-
-/* Quantidade de camadas */
-.clima-bg.nuvens-1 .camada-1 {
-    opacity: 0.24;
-}
-
-.clima-bg.nuvens-1 .camada-2,
-.clima-bg.nuvens-1 .camada-3 {
-    opacity: 0;
-}
-
-.clima-bg.nuvens-2 .camada-1 {
-    opacity: 0.36;
-}
-
-.clima-bg.nuvens-2 .camada-2 {
-    opacity: 0.52;
-}
-
-.clima-bg.nuvens-2 .camada-3 {
-    opacity: 0;
-}
-
-.clima-bg.nuvens-3 .camada-1 {
-    opacity: 0.55;
-}
-
-.clima-bg.nuvens-3 .camada-2 {
-    opacity: 0.80;
-}
-
-.clima-bg.nuvens-3 .camada-3 {
-    opacity: 0.95;
-}
-
-/* Chuva / Tempestade: cinza-chumbo carregado */
-.clima-bg.tema-chuva .nuvem-camada,
-.clima-bg.tema-tempestade .nuvem-camada {
-    mix-blend-mode: screen;
-    filter: grayscale(1) brightness(0.48) contrast(1.25);
-    -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 45%, #000 35%, transparent 100%);
-    mask-image: radial-gradient(ellipse 85% 75% at 50% 45%, #000 35%, transparent 100%);
-}
-
-.clima-bg.tema-chuva.nuvens-3 .camada-1 {
-    opacity: 0.22;
-}
-
-.clima-bg.tema-chuva.nuvens-3 .camada-2 {
-    opacity: 0.30;
-}
-
-.clima-bg.tema-chuva.nuvens-3 .camada-3 {
-    opacity: 0.36;
-}
-
-.clima-bg.tema-tempestade .camada-1 {
-    opacity: 0.26;
-}
-
-.clima-bg.tema-tempestade .camada-2 {
-    opacity: 0.36;
-}
-
-.clima-bg.tema-tempestade .camada-3 {
-    opacity: 0.44;
-}
-
-/* --- TEXTO DO TOPO (SEMPRE ACIMA DAS NUVENS) --- */
+/* --- TEXTO DO TOPO (FICA ATRÁS DA NÉVOA SUAVE) --- */
 .tempo-atual {
     position: relative;
-    z-index: 2;
+    z-index: 1;
 }
 
 .local,
@@ -227,7 +68,48 @@ body {
 #condicao,
 #max-min {
     color: #ffffff;
-    text-shadow: 0 3px 18px rgba(1, 17, 40, 0.75);
+    text-shadow: 0 2px 14px rgba(1, 17, 40, 0.55);
+}
+
+/* --- NUVEM PASSANDO POR CIMA DO 39° COMO NÉVOA TRANSPARENTE --- */
+.nuvens-loop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 200%;
+    height: 44vh;
+    z-index: -1;
+    display: flex;
+    pointer-events: none;
+    mix-blend-mode: screen;
+    opacity: 0.26;
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 40%, rgba(0, 0, 0, 0) 98%);
+    mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 40%, rgba(0, 0, 0, 0) 98%);
+    will-change: transform;
+    animation: deslizarEspelhado 35s linear infinite;
+    transition: opacity 0.8s ease, filter 0.8s ease;
+}
+
+.nuvem-metade {
+    width: 50%;
+    height: 100%;
+    background-image: url("imagem/nuvens-textura.jpeg");
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+}
+
+.nuvem-espelho {
+    transform: scaleX(-1);
+}
+
+@keyframes deslizarEspelhado {
+    from {
+        transform: translate3d(0, 0, 0);
+    }
+
+    to {
+        transform: translate3d(-50%, 0, 0);
+    }
 }
 
 /* =========================================================
@@ -239,6 +121,11 @@ body {
 
 .clima-bg.tema-dia .clima-foto {
     opacity: 1;
+}
+
+.clima-bg.tema-dia~.nuvens-loop {
+    mix-blend-mode: screen;
+    opacity: 0.26;
 }
 
 /* =========================================================
@@ -253,8 +140,10 @@ body {
     filter: sepia(0.35) saturate(1.3);
 }
 
-.clima-bg.tema-entardecer .nuvem-camada {
-    filter: sepia(0.5) hue-rotate(305deg) saturate(1.7);
+.clima-bg.tema-entardecer~.nuvens-loop {
+    mix-blend-mode: screen;
+    opacity: 0.35;
+    filter: sepia(0.6) hue-rotate(305deg) saturate(2);
 }
 
 /* =========================================================
@@ -268,12 +157,10 @@ body {
     opacity: 1;
 }
 
-.clima-bg.tema-noite.textura-fina .nuvem-camada {
+.clima-bg.tema-noite~.nuvens-loop {
+    mix-blend-mode: screen;
+    opacity: 0.16;
     filter: hue-rotate(210deg) brightness(0.6);
-}
-
-.clima-bg.tema-noite.nuvens-1 .camada-1 {
-    opacity: 0.14;
 }
 
 /* =========================================================
@@ -288,12 +175,20 @@ body {
     filter: grayscale(0.6) brightness(0.7);
 }
 
-/* =========================================================
-   TEMA 5: PARCIALMENTE NUBLADO / DIA NUBLADO
-   ========================================================= */
-.clima-bg.tema-parcial .nuvem-camada {
-    filter: brightness(1.08) contrast(0.98);
+.clima-bg.tema-chuva~.nuvens-loop {
+    mix-blend-mode: screen;
+    opacity: 0.35;
+    height: 62vh;
+    filter: grayscale(0.7) brightness(0.8);
 }
+
+.clima-bg.tema-chuva~.nuvens-loop .nuvem-metade {
+    background-image: url("imagem/nuvens-densas0.png");
+}
+
+/* =========================================================
+ TEMA 5: DIA NUBLADO
+========================================================= */
 
 .clima-bg.tema-nublado-dia {
     background: linear-gradient(180deg, #46598a 0%, #5a74a6 35%, #5f86c6 68%, #3f5e96 100%);
@@ -304,19 +199,27 @@ body {
     filter: saturate(0.2);
 }
 
-.clima-bg.tema-nublado-dia .nuvem-camada {
-    filter: brightness(1.25) contrast(1.06);
+.clima-bg.tema-nublado-dia ~ .nuvens-loop {
+    height: 43vh;
+    filter: brightness(1.92) contrast(0.7) saturate(5.7);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 45%, transparent 90%);
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 45%, transparent 90%);
 }
-
-.clima-bg.tema-nublado-dia~.tela-principal #max-min {
+.clima-bg.tema-nublado-dia ~ .tela-principal #max-min {
     color: #ffffff;
     font-size: 15px;
+}
+
+.clima-bg.tema-nublado-dia~.nuvens-loop .nuvem-metade {
+    background-image: url("imagem/nuvens-densas0.png");
 }
 
 .clima-bg.tema-nublado-dia~.tela-principal .graus {
     color: #e8f4ff;
     font-weight: 200;
 }
+
+
 
 /* =========================================================
    TEMA 6: TEMPESTADE COM RELÂMPAGO
@@ -330,8 +233,19 @@ body {
     filter: grayscale(0.85) brightness(0.45) contrast(1.2);
 }
 
+.clima-bg.tema-tempestade ~ .nuvens-loop {
+    mix-blend-mode: screen;
+    opacity: 0.55;
+    height: 68vh;
+    filter: grayscale(0.9) brightness(0.5) contrast(1.4);
+}
+
+.clima-bg.tema-tempestade ~ .nuvens-loop .nuvem-metade {
+    background-image: url("imagem/nuvens-densas.jpeg");
+}
+
 /* =========================================================
-   CARDS (SOBEM POR CIMA DAS NUVENS AO ROLAR A TELA)
+   CARDS (SOBEM POR CIMA DA NUVEM AO ROLAR A TELA)
    ========================================================= */
 .previsao,
 .horas,
@@ -352,7 +266,7 @@ body {
 }
 
 /* =========================================================
-   CHUVA CANVAS (POR CIMA DAS NUVENS E ATRÁS DOS CARDS)
+   CHUVA CANVAS (POR CIMA DA NUVEM E ATRÁS DOS CARDS)
    ========================================================= */
 #chuva-canvas {
     position: fixed;
@@ -362,6 +276,9 @@ body {
     z-index: 3;
     pointer-events: none;
 }
+
+
+
 
 button {
     -webkit-tap-highlight-color: transparent;

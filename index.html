@@ -9,34 +9,16 @@
 </head>
 
 <body>
-    <div id="clima-bg" class="clima-bg carregando">
+    <div id="clima-bg" class="clima-bg tema-dia">
         <div class="clima-foto" id="clima-foto"></div>
-
-        <!-- 3 camadas de nuvens em paralaxe (fixas no fundo, atrás dos textos) -->
-        <div class="nuvens-paralaxe" id="nuvens-reais" aria-hidden="true">
-            <div class="nuvem-camada camada-1">
-                <div class="nuvem-trilho">
-                    <div class="nuvem-parte"></div>
-                    <div class="nuvem-parte"></div>
-                </div>
-            </div>
-            <div class="nuvem-camada camada-2">
-                <div class="nuvem-trilho">
-                    <div class="nuvem-parte"></div>
-                    <div class="nuvem-parte"></div>
-                </div>
-            </div>
-            <div class="nuvem-camada camada-3">
-                <div class="nuvem-trilho">
-                    <div class="nuvem-parte"></div>
-                    <div class="nuvem-parte"></div>
-                </div>
-            </div>
-        </div>
-
         <canvas id="chuva-canvas"></canvas>
     </div>
 
+    <!-- Agora fica na frente do 39° como uma névoa transparente -->
+    <div class="nuvens-loop" id="nuvens-reais">
+        <div class="nuvem-metade"></div>
+        <div class="nuvem-metade nuvem-espelho"></div>
+    </div>
 
 
 

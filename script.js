@@ -16,6 +16,7 @@ const elementoSol = document.getElementById('sol');
 const elementoPressao = document.getElementById('pressao');
 let veioDoIp = false;
 
+// Função para obter a localização do usuário e buscar os dados de previsão do tempo
 function localizacao(loc) {
     const latitude = loc.coords.latitude;
     const longitude = loc.coords.longitude;
@@ -32,6 +33,7 @@ function chegou(graus) {
     return graus.json();
 }
 
+// Função para exibir a cidade atual
 function mostralocal(dadoslocal) {
     if (veioDoIp) {
         elementoCidade.textContent = dadoslocal?.locality || dadoslocal?.city || 'Localização atual';
@@ -42,17 +44,19 @@ function mostralocal(dadoslocal) {
     elementoCidade.textContent = ultimo || dadoslocal?.city || dadoslocal?.locality || 'Localização atual';
 }
 
+// Exibir tela de detalhes
 elementoPrevButton.addEventListener('click', function () {
     elementoTelaPrevisao.classList.remove('oculta');
     elementoTelaPrincipal.classList.add('oculta');
 });
 
+// Voltar para tela principal
 elementoVoltarButton.addEventListener('click', function () {
     elementoTelaPrevisao.classList.add('oculta');
     elementoTelaPrincipal.classList.remove('oculta');
 });
 
-function erroLocalizacao() {
+function erroLocalizacao(error) {
     elementoCidade.textContent = 'Buscar localização';
     const urlIp = 'https://api.bigdatacloud.net/data/reverse-geocode-client?localityLanguage=pt';
     fetch(urlIp).then(chegou).then(mostraPeloIp);
@@ -69,14 +73,18 @@ function mostraPeloIp(dadosIp) {
     localizacao(localIp);
 }
 
+// Função para exibir os dados de previsão do tempo
 function mostratempo(dadostempo) {
+    // Temperatura do dia atual
     const temperaturaAtual = dadostempo.current.temperature_2m;
     elementoTemperatura.textContent = Math.round(temperaturaAtual) + '°';
 
+    // Máxima e mínima do dia atual
     const maximaHoje = dadostempo.daily.temperature_2m_max[0];
     const minimaHoje = dadostempo.daily.temperature_2m_min[0];
     elementoMaxMin.textContent = 'Máx. ' + Math.round(maximaHoje) + '°' + ' / ' + 'Mín. ' + Math.round(minimaHoje) + '°';
 
+    // Condição do tempo
     const condicao = dadostempo.current.weather_code;
     const ehDia = dadostempo.current.is_day;
     elementoCondicao.textContent = condicao;
@@ -118,6 +126,7 @@ function mostratempo(dadostempo) {
         if (elementoIcone) elementoIcone.textContent = '⛈️';
     }
 
+    // PREVISÃO 5 DIAS
     const previsao = document.querySelectorAll('.dias');
     const detalheNome = document.querySelectorAll('.detalhe-nome');
     const preMax = document.querySelectorAll('.premax');
@@ -179,6 +188,7 @@ function mostratempo(dadostempo) {
  </div>`;
     }
 
+    // CARD FINAL
     const uvHoje = Math.round(dadostempo.daily.uv_index_max[0]);
     if (uvHoje <= 2) elementoUv.textContent = 'Fraco';
     else if (uvHoje <= 5) elementoUv.textContent = 'Moderado';
@@ -207,12 +217,12 @@ function mostratempo(dadostempo) {
 
 navigator.geolocation.getCurrentPosition(localizacao, erroLocalizacao);
 
-
 // =========================================================
-// CONTROLE DOS TEMAS DE CLIMA + PARALAXE + CHUVA + TEMPESTADE
+// CONTROLE DOS TEMAS DE CLIMA + CHUVA + TEMPESTADE
 // =========================================================
 const climaBg = document.getElementById('clima-bg');
 const climaFoto = document.getElementById('clima-foto');
+const nuvensReais = document.getElementById('nuvens-reais');
 const canvasChuva = document.getElementById('chuva-canvas');
 const ctxChuva = canvasChuva.getContext('2d');
 
@@ -266,6 +276,7 @@ function gerarRaio() {
 function animarChuva() {
     ctxChuva.clearRect(0, 0, canvasChuva.width, canvasChuva.height);
 
+    // Clarão e relâmpago no modo tempestade
     if (modoTempestade) {
         if (Date.now() > proximoRaio) {
             flashOpacidade = 0.58;
@@ -297,6 +308,7 @@ function animarChuva() {
         raioAtual = null;
     }
 
+    // Gotas de chuva
     if (qtdGotasAtual > 0) {
         for (let g of gotas) {
             ctxChuva.beginPath();
@@ -322,10 +334,9 @@ animarChuva();
 
 function atualizarFundoClima(ehDia, codigoClima, horaAtual, nebulosidade) {
     const ehTempestade = [95, 96, 97, 99].includes(codigoClima);
-    const estaChovendo = codigoClima >= 51 && codigoClima <= 99;
+    const estaChovendo = [51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82, 95, 96, 97, 99].includes(codigoClima);
     const chuvaForte = [65, 67, 82, 95, 96, 97, 99].includes(codigoClima);
     const muitoNublado = [3, 45, 48].includes(codigoClima);
-    const parcialmenteNublado = [1, 2].includes(codigoClima);
 
     const ehEntardecer = ehDia === 1 && (horaAtual >= 17 && horaAtual <= 19);
     const ehNoite = ehDia === 0 || horaAtual >= 20 || horaAtual <= 4;
@@ -336,33 +347,40 @@ function atualizarFundoClima(ehDia, codigoClima, horaAtual, nebulosidade) {
         'tema-dia',
         'tema-entardecer',
         'tema-noite',
-        'tema-parcial',
         'tema-chuva',
         'tema-nublado-dia',
-        'tema-tempestade',
-        'textura-fina',
-        'textura-densa',
-        'nuvens-1',
-        'nuvens-2',
-        'nuvens-3'
+        'tema-tempestade'
     );
 
     if (ehTempestade) {
-        climaBg.classList.add('tema-tempestade', 'textura-densa', 'nuvens-3');
+        climaBg.classList.add('tema-tempestade');
         climaFoto.style.backgroundImage = `url("${FOTOS_CLIMA.noite}")`;
     } else if (estaChovendo) {
-        climaBg.classList.add('tema-chuva', 'textura-densa', 'nuvens-3');
+        climaBg.classList.add('tema-chuva');
+        climaFoto.style.backgroundImage = `url("${FOTOS_CLIMA.noite}")`;
+    } else if (ehNoite) {
+        climaBg.classList.add('tema-noite');
         climaFoto.style.backgroundImage = `url("${FOTOS_CLIMA.noite}")`;
     } else if (muitoNublado) {
-        climaBg.classList.add(ehNoite ? 'tema-noite' : 'tema-nublado-dia', 'textura-densa', 'nuvens-3');
-        climaFoto.style.backgroundImage = `url("${ehNoite ? FOTOS_CLIMA.noite : FOTOS_CLIMA.sol}")`;
-    } else if (parcialmenteNublado) {
-        climaBg.classList.add(ehNoite ? 'tema-noite' : 'tema-parcial', 'textura-densa');
-        climaBg.classList.add(nebulosidade >= 45 ? 'nuvens-2' : 'nuvens-1');
-        climaFoto.style.backgroundImage = `url("${ehNoite ? FOTOS_CLIMA.noite : FOTOS_CLIMA.sol}")`;
+        climaBg.classList.add('tema-nublado-dia');
+        climaFoto.style.backgroundImage = `url("${FOTOS_CLIMA.sol}")`;
+    } else if (ehEntardecer) {
+        climaBg.classList.add('tema-entardecer');
+        climaFoto.style.backgroundImage = `url("${FOTOS_CLIMA.sol}")`;
     } else {
-        climaBg.classList.add(ehNoite ? 'tema-noite' : (ehEntardecer ? 'tema-entardecer' : 'tema-dia'), 'textura-fina', 'nuvens-1');
-        climaFoto.style.backgroundImage = `url("${ehNoite ? FOTOS_CLIMA.noite : FOTOS_CLIMA.sol}")`;
+        climaBg.classList.add('tema-dia');
+        climaFoto.style.backgroundImage = `url("${FOTOS_CLIMA.sol}")`;
+    }
+
+    if (nuvensReais) {
+        if (ehTempestade) {
+            nuvensReais.style.opacity = '0.88';
+        } else if (estaChovendo) {
+            nuvensReais.style.opacity = '0.75';
+        } else {
+            const forca = ehNoite ? 0.2 : 0.3;
+            nuvensReais.style.opacity = 0.05 + (nebulosidade / 100) * forca;
+        }
     }
 
     if (chuvaForte) {
@@ -372,9 +390,12 @@ function atualizarFundoClima(ehDia, codigoClima, horaAtual, nebulosidade) {
     } else {
         configurarGotas(0);
     }
-
-    requestAnimationFrame(() => {
-        climaBg.classList.remove('carregando');
-    });
-
 }
+
+// Helper só para gravar os cortes no console sem mexer na API
+window.cena = function (temp, maxMin, condicao, ehDia, codigo, hora, nuvens) {
+    elementoTemperatura.textContent = temp;
+    elementoMaxMin.textContent = maxMin;
+    elementoCondicao.textContent = condicao;
+    atualizarFundoClima(ehDia, codigo, hora, nuvens);
+};
