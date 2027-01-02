@@ -11,17 +11,51 @@
 <body>
     <div id="clima-bg" class="clima-bg tema-dia">
         <div class="clima-foto" id="clima-foto"></div>
-        <canvas id="chuva-canvas"></canvas>
+
+        <!-- 1. Bem lá no topo (acima de Campo Grande) -->
+        <div class="nuvem-camada nuvem-topo-alto">
+            <div class="nuvem-img"></div>
+            <div class="nuvem-img espelho"></div>
+            <div class="nuvem-img"></div>
+            <div class="nuvem-img espelho"></div>
+        </div>
+
+        <!-- 2. Meio-alto (na altura de Campo Grande e topo do 32°) -->
+        <div class="nuvem-camada nuvem-meio-alto">
+            <div class="nuvem-img"></div>
+            <div class="nuvem-img espelho"></div>
+            <div class="nuvem-img"></div>
+            <div class="nuvem-img espelho"></div>
+        </div>
+
+        <!-- 3. Centro (atrás do 32° e Céu limpo) -->
+        <div class="nuvem-camada nuvem-centro">
+            <div class="nuvem-img"></div>
+            <div class="nuvem-img espelho"></div>
+            <div class="nuvem-img"></div>
+            <div class="nuvem-img espelho"></div>
+        </div>
+
+        <!-- 4. Baixo (descendo até encostar nos cards de baixo) -->
+        <div class="nuvem-camada nuvem-baixo">
+            <div class="nuvem-img"></div>
+            <div class="nuvem-img espelho"></div>
+            <div class="nuvem-img"></div>
+            <div class="nuvem-img espelho"></div>
+        </div>
     </div>
 
-    <!-- Agora fica na frente do 39° como uma névoa transparente -->
-    <div class="nuvens-loop" id="nuvens-reais">
-        <div class="nuvem-metade"></div>
-        <div class="nuvem-metade nuvem-espelho"></div>
+    <!-- 5. Névoa transparente passando por cima do 32° -->
+    <div class="nuvem-camada nuvem-frente-texto">
+        <div class="nuvem-img"></div>
+        <div class="nuvem-img espelho"></div>
+        <div class="nuvem-img"></div>
+        <div class="nuvem-img espelho"></div>
     </div>
 
 
-
+    
+    <!-- TELA PRINCIPAL -->
     <div class="tela-principal" id="tela-principal">
         <div class="tempo-atual">
             <div class="tempo-header">
@@ -82,19 +116,15 @@
                     </div>
                 </div>
             </div>
-
-
         </div>
 
-        <!-- 24 houras -->
+        <!-- 24 horas -->
         <div class="horas">
             <h2 class="horas-titulo">Previsao 24 horas</h2>
             <div class="horas-lista"></div>
         </div>
 
-
-        <!-- condicoes dias -->
-
+        <!-- Condições do dia -->
         <div class="card-container">
             <div class="card-item">
                 <span class="card-icone">☀️</span>
@@ -139,6 +169,7 @@
                 </div>
             </div>
         </div>
+
         <button class="botao-add" id="add" aria-label="Adicionar cidade">
             <svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
                 stroke-linecap="round">
@@ -150,9 +181,8 @@
         </button>
     </div>
 
-    <!-- tela ocultar -->
-
-    <div class="tela-previsao  oculta" id="tela-previ">
+    <!-- TELA OCULTA DE DETALHES -->
+    <div class="tela-previsao oculta" id="tela-previ">
         <h1>Previsão do tempo para 5 dias</h1>
         <button class="voltar-button" id="voltar-button">Voltar</button>
 
@@ -181,7 +211,6 @@
                 <span class="detalhe-icone">☁️</span>
                 <p class="detalhe-max">7°</p>
                 <p class="detalhe-min">0°</p>
-
             </div>
             <div class="detalhe-dia">
                 <h3 class="detalhe-nome">seg</h3>
@@ -192,8 +221,9 @@
         </div>
     </div>
 
-
-
+    <!-- Canvas único na frente dos cards e chuva.js carregado antes do script.js -->
+    <canvas id="chuva-canvas"></canvas>
+    <script src="chuva.js"></script>
     <script src="script.js"></script>
 </body>
 
